@@ -25,7 +25,7 @@ Run it as a single static binary configured through environment variables, and o
 - Attach arbitrary JSON metadata, completion or failure results, and binary artifacts up to 1 GiB.
 - Persist the board in a single SQLite file with WAL and transactional claims.
 - Discover every route through the JSON index at `GET /` and read the complete agent documentation at `GET /docs.md`.
-- Watch the board in a browser at `/ui`: a read-only view that polls the API and never writes.
+- Watch the board in a browser at `/ui`: a read-only, phone-friendly view that groups and sorts cards by status, searches task text and metadata, and never writes.
 
 ## How it works
 
@@ -80,9 +80,9 @@ The mounted volume stores both `orcis.db` and the `artifacts` directory, and mus
 
 ### Watch the board
 
-Open `http://127.0.0.1:8080/ui`. The page polls the board every five seconds. When `ORCIS_TOKEN` is set, the page asks for the token once per browser session and keeps it in session storage.
+Open `http://127.0.0.1:8080/ui`. The page polls the board every five seconds and lists cards in groups ordered by what needs attention: failed, in progress, ready (in claim order), blocked, done, and cancelled. Click a card to see its description, metadata, result, dependencies, and artifacts; on a narrow screen the details open as a bottom sheet. When `ORCIS_TOKEN` is set, the page asks for the token once per browser session and keeps it in session storage.
 
-<p align="center"><img src="docs/board.png" alt="The read-only board in a browser: summary tiles, four status columns, and a task detail panel." width="900"></p>
+<p align="center"><img src="docs/board.png" alt="The read-only board in a browser: summary tiles, task cards grouped by status, and a task detail panel." width="900"></p>
 
 ### Exercise the dependency flow
 

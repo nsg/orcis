@@ -64,7 +64,7 @@
   .topbar {
     min-height: 56px; display: flex; align-items: center; gap: 20px; padding: 8px 24px;
     background: var(--surface); border-bottom: 1px solid var(--hair);
-    position: sticky; top: 0; z-index: 5;
+    position: sticky; top: 0; z-index: 5; flex-wrap: wrap; row-gap: 8px;
   }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
   .brand .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); display: grid; place-items: center; }
@@ -82,7 +82,7 @@
   .refresh.disconnected { color: var(--critical-text); }
   .refresh.disconnected .live { background: var(--critical); box-shadow: 0 0 0 3px var(--critical-soft); }
   .refresh.connecting .live { background: var(--neutral); box-shadow: 0 0 0 3px var(--neutral-soft); }
-  .filter-row { display: flex; align-items: center; gap: 8px; }
+  .filter-row { display: flex; align-items: center; gap: 8px; order: 5; width: 100%; overflow-x: auto; padding-bottom: 2px; }
   .chip-btn, .filter-select, .token-form button {
     min-height: 30px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface); color: var(--ink-2); font-size: 12.5px;
@@ -90,7 +90,11 @@
   .chip-btn { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
   .chip-btn.active { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 600; }
   .select-wrap { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-  .filter-select { padding-right: 26px; cursor: pointer; }
+  .filter-select { padding-right: 26px; cursor: pointer; max-width: 200px; }
+  .search-input {
+    min-height: 30px; width: 180px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12.5px; flex: none;
+  }
   .token-form { display: none; align-items: center; gap: 7px; color: var(--critical-text); font-size: 12px; white-space: nowrap; }
   .token-form.visible { display: flex; }
   .token-form input { width: 150px; min-height: 30px; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; background: var(--surface-2); color: var(--ink); }
@@ -101,22 +105,35 @@
 
   .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .tile {
+    appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 14px 16px 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; min-width: 0;
   }
-  .tile .label { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 7px; }
+  .tile:hover:not(:disabled) { border-color: color-mix(in srgb, var(--tile-color) 45%, var(--border)); }
+  .tile:disabled { cursor: default; }
+  .tile:disabled .value { color: var(--muted); }
+  .tile .label { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
   .tile .value { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
   .tile .sub { font-size: 12px; color: var(--muted); }
   .tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tile-color, var(--hair)); }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
 
-  .board { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; align-items: start; }
-  .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .col-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px; }
-  .col-head h2 { margin: 0; font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
-  .col-head .count { font-size: 12px; color: var(--muted); background: var(--neutral-soft); border-radius: 999px; padding: 1px 8px; }
-  .col-head .split { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+  .board { display: flex; flex-direction: column; gap: 22px; }
+  .group { display: flex; flex-direction: column; gap: 10px; }
+  .group-title { margin: 0; }
+  .group-toggle {
+    width: 100%; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 8px; text-align: left;
+    border-bottom: 1px solid var(--hair); border-radius: 0; padding-bottom: 8px;
+  }
+  .group-toggle .name { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+  .group-toggle .count { font-size: 12px; color: var(--muted); background: var(--neutral-soft); border-radius: 999px; padding: 1px 8px; font-weight: 400; }
+  .group-toggle .order { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 400; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .group-toggle .name, .group-toggle .count { flex: none; }
+  .group-toggle .chev { flex: none; color: var(--muted); transition: transform 0.15s ease; }
+  .group-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; align-items: start; }
   .card {
     width: 100%; appearance: none; text-align: left; color: inherit; cursor: pointer;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -129,23 +146,32 @@
   .card.dim { opacity: 0.72; }
   .card .row { display: flex; align-items: flex-start; gap: 8px; }
   .card .row .prio { margin-top: 2px; }
-  .card .title { font-weight: 600; font-size: 14px; line-height: 1.3; flex: 1; min-width: 0; }
+  .card .title { font-weight: 600; font-size: 14px; line-height: 1.3; flex: 1; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .excerpt { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .facts { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11.5px; min-width: 0; }
+  .fact { display: inline-flex; gap: 5px; min-width: 0; max-width: 100%; }
+  .fact .k { color: var(--muted); flex: 0 1 auto; max-width: 12ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fact .v { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .card .id { color: var(--muted); white-space: nowrap; font-size: 11px; }
   .prio { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; flex: none; background: var(--neutral-soft); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .prio.high { background: var(--accent-soft); color: var(--accent); }
   .labels { display: flex; flex-wrap: wrap; gap: 5px; }
-  .lbl { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); background: var(--surface-2); color: var(--ink-2); }
+  .lbl { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); background: var(--surface-2); color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lbl .ns { color: var(--muted); }
   .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 2px; font-size: 12px; color: var(--muted); }
   .foot .age { margin-left: auto; white-space: nowrap; }
   .pill { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--p-bg); color: var(--p-fg); }
-  .agent { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--hair); padding: 2px 8px 2px 4px; border-radius: 999px; }
+  .agent { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--hair); padding: 2px 8px 2px 4px; border-radius: 999px; min-width: 0; max-width: 100%; }
+  .agent .name { overflow: hidden; text-overflow: ellipsis; }
+  .agent .pulse { flex: none; margin-left: 2px; }
   .avatar { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; flex: none; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 3px rgba(250,178,25,0.22); }
-  .result-preview { font-size: 12px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .col-note { font-size: 12px; color: var(--muted); text-align: center; padding: 6px; }
-  button.col-note { appearance: none; border: 0; background: transparent; width: 100%; cursor: pointer; }
-  .divider { border: 0; border-top: 1px dashed var(--hair); margin: 2px 0; }
-  .subhead { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 4px; display: flex; gap: 6px; align-items: center; }
+  .result-preview { font-size: 12px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--surface-2); border: 1px solid var(--hair); border-radius: 6px; padding: 3px 7px; }
+  .result-preview.bad { background: var(--critical-soft); border-color: transparent; color: var(--critical-text); }
+  .result-preview .k { color: var(--muted); margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .result-preview.bad .k { color: inherit; opacity: 0.75; }
+  .group-note { font-size: 12px; color: var(--muted); text-align: center; padding: 6px; }
+  button.group-note { appearance: none; border: 0; background: transparent; width: 100%; cursor: pointer; font: inherit; font-size: 12px; }
 
   .side { display: flex; flex-direction: column; gap: 16px; }
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -165,6 +191,33 @@
   .section-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   pre.json { margin: 0; background: var(--json); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.5; overflow: auto; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
   .desc { font-size: 13px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .desc a, .jv a { color: var(--accent); overflow-wrap: anywhere; }
+  .jv { font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
+  .result-box { padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--hair); }
+  .result-box.bad { background: var(--critical-soft); border-color: transparent; }
+  /* Keys shorter than 7ch never break; longer ones wrap within 45% of the width. */
+  .jv-obj { display: grid; grid-template-columns: fit-content(45%) minmax(0,1fr); gap: 5px 12px; margin: 0; }
+  .jv-obj > dt { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; min-width: min(7ch, 100%); padding-top: 1px; }
+  .jv-obj > dd { margin: 0; min-width: 0; }
+  .jv-obj dd > .jv-obj, .jv-obj dd > .jv-list, .jv-list li > .jv-obj { padding-left: 10px; border-left: 2px solid var(--hair); }
+  .jv-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .jv-list > li::marker { color: var(--muted); font-size: 11px; }
+  .jv-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .jv-chips > span { background: var(--surface-2); border: 1px solid var(--hair); border-radius: 6px; padding: 0 6px; }
+  .jv-lit { color: var(--accent); }
+  .jv-null { color: var(--muted); }
+  .jv-text { display: block; white-space: pre-wrap; color: var(--ink-2); }
+  .jv-ref {
+    appearance: none; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    min-height: 26px; padding: 2px 8px; border: 1px solid var(--hair); border-radius: 6px; background: var(--surface); color: var(--ink);
+  }
+  .jv-ref .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .artifact-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface-2); }
+  .artifact-copy { min-width: 0; flex: 1; }
+  .artifact-copy .name { font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+  .artifact-copy .d { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  details.raw summary { cursor: pointer; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  details.raw pre { margin-top: 8px; max-height: 360px; }
   .lab-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
   .lab-row:last-child { border-bottom: 0; }
   .lab-row > div { min-width: 0; }
@@ -180,27 +233,62 @@
   .agent-row .r { margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
   .foot-note { font-size: 11.5px; color: var(--muted); text-align: center; padding: 4px 0 0; }
   .empty { color: var(--muted); font-size: 12.5px; }
+  .sheet-close {
+    display: none; margin-left: 8px; width: 30px; height: 30px; place-items: center; flex: none; cursor: pointer;
+    appearance: none; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink-2);
+  }
+  .backdrop { display: none; }
 
   @media (max-width: 1100px) {
     .page { grid-template-columns: minmax(0,1fr); }
-    .side { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; }
+    .side { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
     .foot-note { grid-column: 1 / -1; }
-    .topbar { flex-wrap: wrap; }
+    /* The task detail becomes a bottom sheet instead of a panel far below the list. */
+    .detail-panel {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      max-width: 720px; margin: 0 auto;
+      max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
+      border-radius: 14px 14px 0 0; border-bottom: 0;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
+    }
+    .detail-panel .panel-head { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+    .detail-panel .hint { display: none; }
+    .detail-panel .sheet-close { display: grid; margin-left: auto; }
+    body.sheet-open { overflow: hidden; }
+    body.sheet-open .detail-panel { display: block; }
+    body.sheet-open .backdrop { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(0,0,0,0.35); }
   }
   @media (max-width: 900px) {
-    .board { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .side { grid-template-columns: minmax(0,1fr); }
-    .filter-row { order: 5; width: 100%; overflow-x: auto; padding-bottom: 2px; }
+    .search-input { width: 160px; }
   }
   @media (max-width: 600px) {
-    .page { padding: 16px 14px 24px; }
-    .topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
+    .page { padding: 14px 14px 24px; }
+    .main { gap: 16px; }
+    /* On a phone the bar scrolls away with the page, leaving the screen to the cards. */
+    .topbar { position: static; padding-left: 14px; padding-right: 14px; gap: 10px; }
     .brand .host { display: none; }
-    .board { grid-template-columns: minmax(0,1fr); }
-    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .filter-row { flex-wrap: wrap; overflow: visible; }
+    .search-input { width: 100%; }
+    .select-wrap { flex: 1 1 40%; min-width: 0; }
+    .filter-select { flex: 1; width: 100%; min-width: 0; max-width: none; }
+    /* 16px keeps iOS Safari from zooming into a focused field. */
+    .search-input, .filter-select, .token-form input { font-size: 16px; }
+    .tiles { gap: 6px; }
+    .tile { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px 7px 11px; }
+    .tile .label { font-size: 11.5px; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .tile .value { font-size: 16px; }
+    .tile .sub { display: none; }
+    .foot .id { display: none; }
+    .board { gap: 18px; }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 8px; }
     .refresh { margin-left: auto; }
     .token-form { order: 4; width: 100%; flex-wrap: wrap; }
+  }
+  @media (max-width: 400px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .select-wrap { flex-basis: 100%; }
   }
 </style>
 </head>
@@ -225,6 +313,7 @@
     <button type="submit">Use token</button>
   </form>
   <div class="filter-row" aria-label="Board filters">
+    <input type="search" class="search-input" id="search" placeholder="Search tasks" aria-label="Search titles, descriptions, labels and metadata" autocomplete="off">
     <button type="button" class="chip-btn active" data-filter="all">All tasks</button>
     <button type="button" class="chip-btn" data-filter="ready">Ready</button>
     <button type="button" class="chip-btn" data-filter="blocked">Blocked</button>
@@ -241,11 +330,13 @@
 <div class="page">
   <main class="main">
     <section class="tiles" id="tiles" aria-label="Board summary"></section>
-    <section class="board" id="board" aria-label="Tasks by status"></section>
+    <div class="board" id="board" aria-label="Tasks grouped by status"></div>
   </main>
   <aside class="side">
-    <div class="panel">
-      <div class="panel-head"><h3>Task</h3><span class="hint">selected · read only</span></div>
+    <div class="panel detail-panel" id="detail-panel" role="region" aria-label="Selected task">
+      <div class="panel-head"><h3>Task</h3><span class="hint">selected · read only</span><button type="button" class="sheet-close" id="detail-close" aria-label="Close task details">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg>
+      </button></div>
       <div class="panel-body" id="task-detail"></div>
     </div>
     <div class="panel">
@@ -260,16 +351,39 @@
   </aside>
 </div>
 
+<div class="backdrop" id="backdrop"></div>
+
 <script>
 (() => {
   'use strict';
+
+  function loadCollapsed() {
+    try {
+      const stored = JSON.parse(localStorage.getItem('orcis.collapsed'));
+      if (Array.isArray(stored)) return new Set(stored);
+    } catch (error) { /* storage unavailable */ }
+    return new Set(['cancelled']);
+  }
+
+  function saveCollapsed() {
+    try { localStorage.setItem('orcis.collapsed', JSON.stringify([...state.collapsed])); } catch (error) { /* storage unavailable */ }
+  }
 
   const state = {
     tasks: [],
     labels: [],
     version: null,
     selectedId: null,
-    showAllDone: false,
+    expanded: new Set(),
+    collapsed: loadCollapsed(),
+    rawOpen: false,
+    artifacts: {taskId: null, items: [], error: false},
+    artifactSeq: 0,
+    artifactApplied: 0,
+    signature: null,
+    detailSignature: null,
+    searchIndex: new Map(),
+    search: '',
     statusFilter: 'all',
     requirementFilter: 'any',
     agentFilter: 'any',
@@ -304,8 +418,54 @@
     tokenMessage: document.getElementById('token-message'),
     tokenInput: document.getElementById('token-input'),
     requirementFilter: document.getElementById('requires-filter'),
-    agentFilter: document.getElementById('agent-filter')
+    agentFilter: document.getElementById('agent-filter'),
+    search: document.getElementById('search'),
+    topbar: document.querySelector('.topbar'),
+    main: document.querySelector('.main'),
+    detailPanel: document.getElementById('detail-panel'),
+    detailClose: document.getElementById('detail-close'),
+    backdrop: document.getElementById('backdrop')
   };
+  const sheetQuery = window.matchMedia('(max-width: 1100px)');
+
+  // Group order follows what a watcher acts on first: breakage, live work, the queue, then history.
+  // GET /tasks already arrives in claim order (priority, then age, then id) and Array.prototype.sort
+  // is stable, so ties keep that order exactly, even where JavaScript numbers lose i64 precision.
+  const newestFirst = (a, b) => timestampMillis(b.updated_at) - timestampMillis(a.updated_at);
+  const groups = [
+    {
+      key: 'failed', title: 'Failed', color: 'critical', order: 'most blocking first', limit: 50,
+      match: task => task.status === 'failed',
+      sort: (a, b) => (b.dependents || []).length - (a.dependents || []).length || newestFirst(a, b)
+    },
+    {
+      key: 'in_progress', title: 'In progress', color: 'warn', order: 'oldest update first', limit: 50,
+      match: task => task.status === 'in_progress',
+      sort: (a, b) => timestampMillis(a.updated_at) - timestampMillis(b.updated_at)
+    },
+    {
+      key: 'ready', title: 'Ready', color: 'accent', order: 'claim order', limit: 50,
+      match: task => task.status === 'todo' && task.ready,
+      sort: () => 0
+    },
+    {
+      // Tasks waiting on a failed or cancelled dependency are stuck rather than close, so they sort last.
+      key: 'blocked', title: 'Blocked', color: 'serious', order: 'closest to ready', limit: 50,
+      match: task => task.status === 'todo' && !task.ready,
+      sort: (a, b, tasksById) => Number(isStuck(a, tasksById)) - Number(isStuck(b, tasksById))
+        || (a.blocked_by || []).length - (b.blocked_by || []).length
+    },
+    {
+      key: 'done', title: 'Done', color: 'good', order: 'newest first', limit: 12,
+      match: task => task.status === 'done',
+      sort: newestFirst
+    },
+    {
+      key: 'cancelled', title: 'Cancelled', color: 'neutral', order: 'newest first', limit: 12,
+      match: task => task.status === 'cancelled',
+      sort: newestFirst
+    }
+  ];
 
   document.getElementById('host').textContent = location.host;
 
@@ -341,6 +501,20 @@
     return `${Math.floor(seconds / 86400)} days ago`;
   }
 
+  // Relative ages are refreshed in place, so an unchanged board never needs a re-render.
+  function ageSpan(value, prefix = '', className = 'age') {
+    const span = node('span', className, `${prefix}${relativeAge(value)}`);
+    span.dataset.ts = value;
+    span.dataset.prefix = prefix;
+    return span;
+  }
+
+  function refreshAges() {
+    for (const span of document.querySelectorAll('[data-ts]')) {
+      span.textContent = `${span.dataset.prefix}${relativeAge(span.dataset.ts)}`;
+    }
+  }
+
   function absoluteTime(value) {
     const date = new Date(timestampMillis(value));
     if (Number.isNaN(date.getTime())) return '—';
@@ -373,10 +547,194 @@
     return setColor(node('span', 'avatar', initials(name)), 'background', avatarColor(name));
   }
 
-  function agentChip(name) {
+  function agentChip(name, active) {
     const chip = node('span', 'agent');
-    chip.append(avatar(name), document.createTextNode(name));
+    chip.title = active ? `${name} · active` : name;
+    chip.append(avatar(name), node('span', 'name', name));
+    if (active) chip.append(node('span', 'pulse'));
     return chip;
+  }
+
+  // Label names are freeform; a "namespace:value" shape gets its prefix dimmed.
+  function labelChip(name) {
+    const chip = node('span', 'lbl');
+    chip.title = name;
+    const split = name.indexOf(':');
+    if (split > 0 && split < name.length - 1) {
+      chip.append(node('span', 'ns', name.slice(0, split + 1)), document.createTextNode(name.slice(split + 1)));
+    } else {
+      chip.textContent = name;
+    }
+    return chip;
+  }
+
+  const urlPattern = /https?:\/\/[^\s<>"'`]+/g;
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function externalLink(url, text) {
+    const anchor = node('a', '', text === undefined ? url : text);
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+
+  // Drops trailing punctuation, keeping a closing bracket that balances one inside the URL.
+  function trimUrl(url) {
+    const pairs = {')': '(', ']': '[', '}': '{'};
+    for (;;) {
+      const last = url.at(-1);
+      if ('.,;:!?\'"'.includes(last)) url = url.slice(0, -1);
+      else if (pairs[last] && url.split(pairs[last]).length < url.split(last).length) url = url.slice(0, -1);
+      else return url;
+    }
+  }
+
+  // Builds text with http(s) URLs turned into links, without ever parsing markup.
+  function linkify(text) {
+    const fragment = document.createDocumentFragment();
+    let last = 0;
+    for (const match of text.matchAll(urlPattern)) {
+      const url = trimUrl(match[0]);
+      if (match.index > last) fragment.append(document.createTextNode(text.slice(last, match.index)));
+      fragment.append(externalLink(url));
+      last = match.index + url.length;
+    }
+    if (last < text.length) fragment.append(document.createTextNode(text.slice(last)));
+    return fragment;
+  }
+
+  function isScalar(value) {
+    return value === null || ['string', 'number', 'boolean'].includes(typeof value);
+  }
+
+  function isPlainObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes)) return '';
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let size = bytes;
+    let unit = 0;
+    while (size >= 1024 && unit < units.length - 1) {
+      size /= 1024;
+      unit += 1;
+    }
+    return `${unit === 0 ? size : size.toFixed(size < 10 ? 1 : 0)} ${units[unit]}`;
+  }
+
+  function taskRef(task) {
+    const button = node('button', 'jv-ref');
+    button.type = 'button';
+    button.title = task.id;
+    button.dataset.focusKey = `ref:${task.id}`;
+    button.append(setColor(node('span', 'dot'), '--c', statusColor(task)), node('span', 't', task.title));
+    button.addEventListener('click', () => selectTask(task.id));
+    return button;
+  }
+
+  function artifactRef(artifact) {
+    const button = node('button', 'jv-ref');
+    button.type = 'button';
+    button.title = `${artifact.id} · ${artifact.content_type}`;
+    button.dataset.focusKey = `ref:${artifact.id}`;
+    button.append(node('span', 't', artifact.filename), node('span', 'muted', formatBytes(artifact.size_bytes)));
+    button.addEventListener('click', () => downloadArtifact(artifact, button));
+    return button;
+  }
+
+  // Renders any JSON value: scalars inline, objects as key/value lists, arrays as lists or chips.
+  // Strings that name a known task or artifact become references; URLs become links.
+  function jsonValue(value, context, depth = 0) {
+    if (value === null) return node('span', 'jv-null mono', 'null');
+    if (typeof value === 'boolean' || typeof value === 'number') return node('span', 'jv-lit mono', String(value));
+    if (typeof value === 'string') {
+      if (value === '') return node('span', 'muted', 'empty string');
+      if (uuidPattern.test(value)) {
+        const id = value.toLowerCase();
+        if (context.tasksById.has(id)) return taskRef(context.tasksById.get(id));
+        if (context.artifactsById.has(id)) return artifactRef(context.artifactsById.get(id));
+        return node('span', 'mono', value);
+      }
+      const multiline = value.includes('\n') || value.length > 120;
+      const text = node('span', multiline ? 'jv-text' : 'jv-str');
+      text.append(linkify(value));
+      return text;
+    }
+    if (depth >= 4) return node('pre', 'json', JSON.stringify(value, null, 2));
+    if (Array.isArray(value)) {
+      if (!value.length) return node('span', 'muted mono', '[]');
+      if (value.every(item => isScalar(item) && String(item).length <= 40 && !uuidPattern.test(String(item)))) {
+        const chips = node('div', 'jv-chips');
+        for (const item of value) chips.append(jsonValue(item, context, depth + 1));
+        return chips;
+      }
+      const list = node('ol', 'jv-list');
+      for (const item of value) {
+        const entry = node('li');
+        entry.append(jsonValue(item, context, depth + 1));
+        list.append(entry);
+      }
+      return list;
+    }
+    if (isPlainObject(value)) {
+      const keys = orderedKeys(value);
+      if (!keys.length) return node('span', 'muted mono', '{}');
+      const list = node('dl', 'jv-obj');
+      for (const key of keys) {
+        const definition = node('dd');
+        definition.append(jsonValue(value[key], context, depth + 1));
+        list.append(node('dt', '', key), definition);
+      }
+      return list;
+    }
+    return node('span', '', String(value));
+  }
+
+  // The API returns object keys alphabetically; prose fields such as a summary read best first.
+  const textKeys = ['summary', 'message', 'reason', 'error', 'description', 'text', 'note', 'outcome', 'status'];
+  function orderedKeys(object) {
+    const keys = Object.keys(object);
+    const leading = textKeys.filter(key => typeof object[key] === 'string' && keys.includes(key));
+    return [...leading, ...keys.filter(key => !leading.includes(key))];
+  }
+
+  // Short scalar metadata entries make useful card facts; long text and nesting stay in the detail view.
+  // Keys that usually identify where a task lives rank first, and URLs shrink to their host.
+  const preferredFactKeys = ['repo', 'repository', 'project', 'kind', 'type', 'pr', 'branch', 'env', 'environment', 'service', 'host', 'source', 'url', 'link'];
+  function metadataFacts(metadata) {
+    const entries = isPlainObject(metadata) ? Object.entries(metadata) : (isScalar(metadata) && metadata !== null ? [['metadata', metadata]] : []);
+    const rank = key => {
+      const index = preferredFactKeys.indexOf(key.toLowerCase());
+      return index === -1 ? preferredFactKeys.length : index;
+    };
+    return entries
+      .filter(([key, value]) => key.length <= 24 && value !== null && isScalar(value) && value !== '')
+      .map(([key, value]) => {
+        const text = String(value);
+        if (!/^https?:\/\//.test(text)) return [key, text];
+        try { return [key, new URL(text).host]; } catch (error) { return [key, '']; }
+      })
+      .filter(([, text]) => text && text.length <= 32 && !text.includes('\n'))
+      .sort(([a], [b]) => rank(a) - rank(b))
+      .slice(0, 4);
+  }
+
+  function firstLine(text) {
+    return String(text).split('\n').map(line => line.trim()).find(Boolean) || '';
+  }
+
+  // A one-line summary of an arbitrary result: a string's first line, a well-known text field, or compact JSON.
+  function resultSummary(value) {
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'string') return firstLine(value);
+    if (isPlainObject(value)) {
+      for (const key of textKeys) {
+        if (typeof value[key] === 'string' && value[key].trim()) return firstLine(value[key]);
+      }
+    }
+    return compactJson(value);
   }
 
   function priorityBadge(priority) {
@@ -396,6 +754,10 @@
       return 'blocked';
     }
     return task.status;
+  }
+
+  function isStuck(task, tasksById) {
+    return (task.blocked_by || []).some(id => ['failed', 'cancelled'].includes(tasksById.get(id)?.status));
   }
 
   function statusDescriptor(task, tasksById) {
@@ -439,11 +801,6 @@
     return encoded === undefined ? String(value) : encoded;
   }
 
-  function preview(value) {
-    const text = compactJson(value);
-    return text.length > 80 ? `${text.slice(0, 79)}…` : text;
-  }
-
   function isEmptyObject(value) {
     return value !== null && !Array.isArray(value) && typeof value === 'object' && Object.keys(value).length === 0;
   }
@@ -481,32 +838,59 @@
   }
 
   function renderTiles() {
-    const ready = state.tasks.filter(task => task.status === 'todo' && task.ready);
-    const blocked = state.tasks.filter(task => task.status === 'todo' && !task.ready);
-    const inProgress = state.tasks.filter(task => task.status === 'in_progress');
-    const done = state.tasks.filter(task => task.status === 'done');
-    const failed = state.tasks.filter(task => task.status === 'failed');
-    const cancelled = state.tasks.filter(task => task.status === 'cancelled');
+    const count = key => state.tasks.filter(groups.find(group => group.key === key).match);
+    const blocked = count('blocked');
+    const inProgress = count('in_progress');
     const upstream = new Set(blocked.flatMap(task => task.blocked_by || [])).size;
     const activeAgents = new Set(inProgress.map(task => task.claimed_by).filter(Boolean)).size;
-    const recentDone = done.filter(task => Date.now() - timestampMillis(task.updated_at) <= 86400000).length;
-    const blockingFailed = failed.filter(task => (task.dependents || []).length > 0).length;
-    const definitions = [
-      ['Ready', ready.length, 'all dependencies done', 'accent'],
-      ['Blocked', blocked.length, `waiting on ${upstream} upstream ${upstream === 1 ? 'task' : 'tasks'}`, 'serious'],
-      ['In progress', inProgress.length, `${activeAgents} ${activeAgents === 1 ? 'agent' : 'agents'} active`, 'warn'],
-      ['Done', done.length, `${recentDone} in last 24 h`, 'good'],
-      ['Failed', failed.length, blockingFailed === 0 ? 'nothing blocked' : `${blockingFailed} ${blockingFailed === 1 ? 'blocks' : 'block'} other work`, 'critical'],
-      ['Cancelled', cancelled.length, 'retry returns to pool', 'neutral']
-    ];
-    const tiles = definitions.map(([label, value, sub, color]) => {
-      const tile = setColor(node('div', 'tile'), '--tile-color', `var(--${color})`);
+    const recentDone = count('done').filter(task => Date.now() - timestampMillis(task.updated_at) <= 86400000).length;
+    const blockingFailed = count('failed').filter(task => (task.dependents || []).length > 0).length;
+    const subtitles = {
+      in_progress: `${activeAgents} ${activeAgents === 1 ? 'agent' : 'agents'} active`,
+      failed: blockingFailed === 0 ? 'nothing blocked' : `${blockingFailed} ${blockingFailed === 1 ? 'blocks' : 'block'} other work`,
+      ready: 'all dependencies done',
+      blocked: `waiting on ${upstream} upstream ${upstream === 1 ? 'task' : 'tasks'}`,
+      done: `${recentDone} in last 24 h`,
+      cancelled: 'retry returns to pool'
+    };
+    const tiles = groups.map(group => {
+      const tile = setColor(node('button', 'tile'), '--tile-color', `var(--${group.color})`);
+      tile.type = 'button';
+      tile.dataset.focusKey = `tile:${group.key}`;
+      tile.disabled = count(group.key).length === 0;
+      tile.title = tile.disabled ? `No ${group.title.toLowerCase()} tasks` : `Jump to ${group.title}`;
+      tile.addEventListener('click', () => jumpToGroup(group.key));
       const labelNode = node('div', 'label');
-      labelNode.append(setColor(node('span', 'dot'), '--c', `var(--${color})`), document.createTextNode(label));
-      tile.append(labelNode, node('div', 'value tabular', value), node('div', 'sub', sub));
+      labelNode.append(setColor(node('span', 'dot'), '--c', `var(--${group.color})`), document.createTextNode(group.title));
+      tile.append(labelNode, node('div', 'value tabular', count(group.key).length), node('div', 'sub', subtitles[group.key]));
       return tile;
     });
     elements.tiles.replaceChildren(...tiles);
+  }
+
+  function stickyOffset() {
+    return getComputedStyle(elements.topbar).position === 'sticky' ? elements.topbar.offsetHeight : 0;
+  }
+
+  // Jumps without smooth scrolling, which a poll re-render would interrupt. Filters that hide the
+  // group are cleared, so a tile never silently does nothing.
+  function jumpToGroup(key) {
+    const group = groups.find(candidate => candidate.key === key);
+    let changed = state.collapsed.delete(key);
+    if (changed) saveCollapsed();
+    if (!filteredTasks().some(group.match)) {
+      state.statusFilter = 'all';
+      state.requirementFilter = 'any';
+      state.agentFilter = 'any';
+      state.search = '';
+      elements.search.value = '';
+      changed = true;
+    }
+    if (changed) render();
+    const target = document.getElementById(`group-${key}`);
+    if (!target) return;
+    window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - stickyOffset() - 8);
+    target.querySelector('.group-toggle')?.focus({preventScroll: true});
   }
 
   function filteredTasks() {
@@ -517,8 +901,31 @@
       const requirementMatches = state.requirementFilter === 'any'
         || (task.requires || []).some(requirement => requirement.name === state.requirementFilter);
       const agentMatches = state.agentFilter === 'any' || task.claimed_by === state.agentFilter;
-      return statusMatches && requirementMatches && agentMatches;
+      return statusMatches && requirementMatches && agentMatches && matchesSearch(task);
     });
+  }
+
+  // Searches values, not JSON key names, plus the status words shown on the board.
+  function collectText(value, out) {
+    if (value === null || value === undefined) return out;
+    if (typeof value !== 'object') out.push(String(value));
+    else for (const item of Object.values(value)) collectText(item, out);
+    return out;
+  }
+
+  function buildSearchIndex() {
+    state.searchIndex = new Map(state.tasks.map(task => [task.id, [
+      task.id, task.title, task.description, task.claimed_by || '', task.status, statusWord(task),
+      ...(task.requires || []).map(requirement => requirement.name),
+      ...collectText(task.metadata, []), ...collectText(task.result, [])
+    ].join('\n').toLowerCase()]));
+  }
+
+  function matchesSearch(task) {
+    const terms = state.search.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return true;
+    const haystack = state.searchIndex.get(task.id) || '';
+    return terms.every(term => haystack.includes(term));
   }
 
   function card(task, tasksById) {
@@ -526,46 +933,55 @@
     const cardKey = descriptor.cardKey || descriptor.key;
     const value = node('button', 'card');
     value.type = 'button';
-    value.setAttribute('aria-label', `${task.title}, ${descriptor.text.replace(/^[●⊘✓✕–]\s*/, '')}`);
+    value.dataset.focusKey = `card:${task.id}`;
+    value.dataset.anchor = `card:${task.id}`;
+    value.setAttribute('aria-pressed', String(task.id === state.selectedId));
     setColor(value, '--card-color', colors[cardKey][0]);
     if (task.status === 'todo' && !task.ready) value.classList.add('blocked');
     if (task.status === 'done' || task.status === 'cancelled') value.classList.add('dim');
     if (task.id === state.selectedId) value.classList.add('selected');
-    value.addEventListener('click', () => {
-      state.selectedId = state.selectedId === task.id ? null : task.id;
-      render();
-    });
+    value.addEventListener('click', () => selectTask(state.selectedId === task.id ? null : task.id));
 
     const top = node('div', 'row');
     top.append(priorityBadge(task.priority), node('span', 'title', task.title));
     value.append(top);
+    const excerpt = firstLine(task.description || '');
+    if (excerpt) value.append(node('div', 'excerpt', excerpt));
+    const facts = metadataFacts(task.metadata);
+    if (facts.length) {
+      const list = node('div', 'facts');
+      for (const [key, text] of facts) {
+        const fact = node('span', 'fact');
+        fact.title = `${key}: ${text}`;
+        fact.append(node('span', 'k', key), node('span', 'v', text));
+        list.append(fact);
+      }
+      value.append(list);
+    }
     if ((task.requires || []).length) {
       const labels = node('div', 'labels');
-      for (const requirement of task.requires) labels.append(node('span', 'lbl', requirement.name));
+      for (const requirement of task.requires) labels.append(labelChip(requirement.name));
       value.append(labels);
     }
-    if (task.status === 'failed' && task.result !== null) {
-      const result = node('div', 'result-preview');
-      result.append(document.createTextNode('result: '), node('span', 'mono', preview(task.result)));
+    const summary = (task.status === 'failed' || task.status === 'done') ? resultSummary(task.result) : '';
+    if (summary) {
+      const result = node('div', `result-preview${task.status === 'failed' ? ' bad' : ''}`);
+      result.title = summary;
+      result.append(node('span', 'k', 'result'), document.createTextNode(summary));
       value.append(result);
     }
 
     const footer = node('div', 'foot');
     if (task.status === 'in_progress') {
+      footer.append(task.claimed_by ? agentChip(task.claimed_by, true) : node('span', 'pulse'));
+      footer.append(ageSpan(task.updated_at, 'updated '));
+    } else if (task.status === 'done' || task.status === 'failed') {
       if (task.claimed_by) footer.append(agentChip(task.claimed_by));
-      footer.append(node('span', 'pulse'));
-      footer.lastElementChild.title = 'active';
-      footer.append(node('span', 'age', `claimed ${relativeAge(task.updated_at)}`));
-    } else if (task.status === 'done') {
-      if (task.claimed_by) footer.append(agentChip(task.claimed_by));
-      footer.append(pill(descriptor), node('span', 'age', relativeAge(task.updated_at)));
-    } else if (task.status === 'failed') {
-      if (task.claimed_by) footer.append(agentChip(task.claimed_by));
-      footer.append(pill(descriptor), node('span', 'age', relativeAge(task.updated_at)));
+      footer.append(pill(descriptor), ageSpan(task.updated_at));
     } else if (task.status === 'cancelled') {
-      footer.append(pill(descriptor), node('span', 'age', relativeAge(task.updated_at)));
+      footer.append(pill(descriptor), ageSpan(task.updated_at));
     } else {
-      footer.append(pill(descriptor), node('span', 'age', `created ${relativeAge(task.created_at)}`));
+      footer.append(pill(descriptor), ageSpan(task.created_at, 'created '));
     }
     const id = node('span', 'mono id', shortId(task.id));
     id.title = task.id;
@@ -574,72 +990,77 @@
     return value;
   }
 
-  function column(title, tasks, tasksById, options = {}) {
-    const container = node('div', 'col');
-    const head = node('div', 'col-head');
-    head.append(node('h2', '', title), node('span', 'count tabular', tasks.length));
-    if (options.subtitle) head.append(node('span', 'split', options.subtitle));
-    container.append(head);
-    if (!tasks.length) {
-      container.append(node('div', 'col-note', options.empty || 'No tasks here'));
-      return container;
+  function groupSection(group, tasks, tasksById) {
+    const collapsed = state.collapsed.has(group.key);
+    const section = node('section', 'group');
+    section.id = `group-${group.key}`;
+    section.dataset.anchor = `group:${group.key}`;
+    const heading = node('h2', 'group-title');
+    const toggle = node('button', 'group-toggle');
+    toggle.type = 'button';
+    toggle.dataset.focusKey = `group:${group.key}`;
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('class', 'chev');
+    chevron.setAttribute('width', '12');
+    chevron.setAttribute('height', '12');
+    chevron.setAttribute('viewBox', '0 0 12 12');
+    chevron.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M3 4.5l3 3 3-3');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.6');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    chevron.append(path);
+    toggle.append(
+      chevron,
+      setColor(node('span', 'dot'), '--c', `var(--${group.color})`),
+      node('span', 'name', group.title),
+      node('span', 'count tabular', tasks.length),
+      node('span', 'order', group.order)
+    );
+    toggle.addEventListener('click', () => {
+      if (!state.collapsed.delete(group.key)) state.collapsed.add(group.key);
+      saveCollapsed();
+      render();
+    });
+    heading.append(toggle);
+    section.append(heading);
+    if (collapsed) return section;
+
+    const showAll = state.expanded.has(group.key);
+    const visible = showAll ? tasks : tasks.slice(0, group.limit);
+    const list = node('div', 'cards');
+    for (const task of visible) list.append(card(task, tasksById));
+    section.append(list);
+    if (tasks.length > group.limit) {
+      const more = node('button', 'group-note', showAll ? 'show fewer' : `+ ${tasks.length - group.limit} more · show all`);
+      more.type = 'button';
+      more.dataset.focusKey = `more:${group.key}`;
+      more.addEventListener('click', () => {
+        if (!state.expanded.delete(group.key)) state.expanded.add(group.key);
+        render();
+      });
+      section.append(more);
     }
-    for (const task of tasks) container.append(card(task, tasksById));
-    return container;
+    return section;
   }
 
   function renderBoard() {
     const tasks = filteredTasks();
     const tasksById = taskMap();
-    const ready = tasks.filter(task => task.status === 'todo' && task.ready);
-    const blocked = tasks.filter(task => task.status === 'todo' && !task.ready);
-    const inProgress = tasks.filter(task => task.status === 'in_progress');
-    const done = tasks.filter(task => task.status === 'done').sort((a, b) => timestampMillis(b.updated_at) - timestampMillis(a.updated_at));
-    const failedAndCancelled = [
-      ...tasks.filter(task => task.status === 'failed'),
-      ...tasks.filter(task => task.status === 'cancelled')
-    ];
-
-    const todo = node('div', 'col');
-    const todoHead = node('div', 'col-head');
-    todoHead.append(
-      node('h2', '', 'To do'),
-      node('span', 'count tabular', ready.length + blocked.length),
-      node('span', 'split', `${ready.length} ready · ${blocked.length} blocked`)
-    );
-    todo.append(todoHead);
-    if (!ready.length && !blocked.length) {
-      todo.append(node('div', 'col-note', 'Nothing to do'));
-    } else {
-      for (const task of ready) todo.append(card(task, tasksById));
-      if (blocked.length) {
-        todo.append(node('hr', 'divider'));
-        const subhead = node('div', 'subhead');
-        subhead.append(setColor(node('span', 'dot'), '--c', 'var(--serious)'), document.createTextNode('Blocked'));
-        todo.append(subhead);
-        for (const task of blocked) todo.append(card(task, tasksById));
-      }
+    const sections = [];
+    for (const group of groups) {
+      const members = tasks.filter(group.match).sort((a, b) => group.sort(a, b, tasksById));
+      if (members.length) sections.push(groupSection(group, members, tasksById));
     }
-
-    const doneVisible = state.showAllDone ? done : done.slice(0, 30);
-    const doneColumn = column('Done', doneVisible, tasksById, {subtitle: 'newest first', empty: 'Nothing completed yet'});
-    doneColumn.querySelector('.count').textContent = done.length;
-    if (done.length > 30) {
-      const toggle = node('button', 'col-note', state.showAllDone ? 'show fewer' : `+ ${done.length - 30} older · show all`);
-      toggle.type = 'button';
-      toggle.addEventListener('click', () => {
-        state.showAllDone = !state.showAllDone;
-        render();
-      });
-      doneColumn.append(toggle);
+    if (!sections.length) {
+      const message = state.tasks.length ? 'No tasks match these filters.' : 'The board is empty.';
+      sections.push(node('div', 'group-note', state.connected ? message : 'Loading…'));
     }
-
-    elements.board.replaceChildren(
-      todo,
-      column('In progress', inProgress, tasksById, {empty: 'No work in progress'}),
-      doneColumn,
-      column('Failed · Cancelled', failedAndCancelled, tasksById, {empty: 'No failed or cancelled tasks'})
-    );
+    elements.board.replaceChildren(...sections);
   }
 
   function appendKeyValue(list, key, value, className) {
@@ -658,10 +1079,8 @@
       const row = node(related ? 'button' : 'div', 'dep');
       if (related) {
         row.type = 'button';
-        row.addEventListener('click', () => {
-          state.selectedId = related.id;
-          render();
-        });
+        row.dataset.focusKey = `dep:${heading}:${related.id}`;
+        row.addEventListener('click', () => selectTask(related.id));
       }
       const title = related ? related.title : shortId(id);
       row.append(
@@ -673,26 +1092,94 @@
     }
   }
 
+  function renderArtifacts(container, task) {
+    const artifacts = state.artifacts.taskId === task.id ? state.artifacts : null;
+    const label = artifacts && !artifacts.error ? `Artifacts · ${artifacts.items.length}` : 'Artifacts';
+    container.append(node('div', 'section-label', label));
+    if (!artifacts) {
+      container.append(node('div', 'empty', 'Loading…'));
+      return;
+    }
+    if (artifacts.error) {
+      container.append(node('div', 'empty', 'Could not load artifacts.'));
+      return;
+    }
+    if (!artifacts.items.length) {
+      container.append(node('div', 'empty', 'None'));
+      return;
+    }
+    for (const artifact of artifacts.items) {
+      const row = node('div', 'artifact-row');
+      const copy = node('div', 'artifact-copy');
+      const details = node('div', 'd', `${artifact.content_type} · ${formatBytes(artifact.size_bytes)} · `);
+      details.append(ageSpan(artifact.created_at, '', ''));
+      copy.append(node('div', 'name', artifact.filename), details);
+      const download = node('button', 'chip-btn', 'Download');
+      download.type = 'button';
+      download.dataset.focusKey = `dl:${artifact.id}`;
+      download.addEventListener('click', () => downloadArtifact(artifact, download));
+      row.append(copy, download);
+      container.append(row);
+    }
+  }
+
+  // On narrow screens the detail panel is a modal bottom sheet: the rest of the page goes inert.
+  function updateSheet() {
+    const open = Boolean(state.selectedId && state.tasks.some(task => task.id === state.selectedId));
+    const modal = open && sheetQuery.matches;
+    document.body.classList.toggle('sheet-open', open);
+    elements.detailPanel.setAttribute('role', modal ? 'dialog' : 'region');
+    if (modal) elements.detailPanel.setAttribute('aria-modal', 'true');
+    else elements.detailPanel.removeAttribute('aria-modal');
+    const background = [elements.topbar, elements.main, ...document.querySelectorAll('.side > :not(#detail-panel)')];
+    for (const element of background) element.inert = modal;
+  }
+
   function renderDetail() {
+    updateSheet();
+    // Rebuilding only on change keeps text selection, nested scroll and focus while reading.
+    const signature = JSON.stringify([state.selectedId, state.signature, state.artifacts]);
+    if (signature === state.detailSignature) return;
+    state.detailSignature = signature;
     const tasksById = taskMap();
     const task = state.selectedId ? tasksById.get(state.selectedId) : null;
     if (!task) {
       elements.detail.replaceChildren(node('div', 'empty', 'Select a card to see its details.'));
       return;
     }
-    const content = [];
-    content.push(node('div', 'detail-title', task.title));
+    const artifactItems = state.artifacts.taskId === task.id ? state.artifacts.items : [];
+    const context = {tasksById, artifactsById: new Map(artifactItems.map(artifact => [String(artifact.id).toLowerCase(), artifact]))};
+    const fragment = document.createDocumentFragment();
+    fragment.append(node('div', 'detail-title', task.title));
     const badges = node('div', 'detail-badges');
     badges.append(pill(statusDescriptor(task, tasksById)), priorityBadge(task.priority), node('span', 'mono muted', `v${task.version}`));
-    content.push(badges);
-    content.push(node('div', task.description ? 'desc' : 'desc muted', task.description || 'No description'));
+    fragment.append(badges);
+    const description = node('div', task.description ? 'desc' : 'desc muted');
+    if (task.description) description.append(linkify(task.description));
+    else description.textContent = 'No description';
+    fragment.append(description);
+
+    if (task.result !== null && task.result !== undefined) {
+      const result = node('div', `jv result-box${task.status === 'failed' ? ' bad' : ''}`);
+      result.append(jsonValue(task.result, context));
+      fragment.append(node('div', 'section-label', 'Result'), result);
+    }
+
     const list = node('dl', 'kv');
     appendKeyValue(list, 'id', task.id, 'mono');
     appendKeyValue(list, 'status', task.status);
     appendKeyValue(list, 'claimed_by', task.claimed_by || '—', task.claimed_by ? '' : 'muted');
     appendKeyValue(list, 'created', absoluteTime(task.created_at), 'tabular');
     appendKeyValue(list, 'updated', absoluteTime(task.updated_at), 'tabular');
-    content.push(list, node('div', 'section-label', 'Requires'));
+    fragment.append(list);
+
+    if (!(isPlainObject(task.metadata) && !Object.keys(task.metadata).length) && task.metadata !== null && task.metadata !== undefined) {
+      const metadata = node('div', 'jv');
+      metadata.append(jsonValue(task.metadata, context));
+      fragment.append(node('div', 'section-label', 'Metadata'), metadata);
+    }
+
+    fragment.append(node('div', 'section-label', 'Requires'));
     if ((task.requires || []).length) {
       for (const requirement of task.requires) {
         const row = node('div', 'lab-row');
@@ -702,25 +1189,84 @@
           node('div', requirement.description ? 'd' : 'd muted', requirement.description || 'No description')
         );
         row.append(copy);
-        content.push(row);
+        fragment.append(row);
       }
     } else {
-      content.push(node('div', 'empty', 'No requirements.'));
+      fragment.append(node('div', 'empty', 'No requirements.'));
     }
 
-    const fragment = document.createDocumentFragment();
-    fragment.append(...content);
     const dependencies = task.depends_on || [];
     const doneCount = dependencies.filter(id => tasksById.get(id)?.status === 'done').length;
     dependencySection(fragment, 'Depends on', dependencies, tasksById, doneCount);
     dependencySection(fragment, 'Dependents', task.dependents || [], tasksById);
-    if (!isEmptyObject(task.metadata)) {
-      fragment.append(node('div', 'section-label', 'Metadata'), node('pre', 'json', JSON.stringify(task.metadata, null, 2)));
-    }
-    if (task.result !== null) {
-      fragment.append(node('div', 'section-label', 'Result'), node('pre', 'json', JSON.stringify(task.result, null, 2)));
-    }
+    renderArtifacts(fragment, task);
+
+    const raw = node('details', 'raw');
+    raw.open = state.rawOpen;
+    raw.addEventListener('toggle', () => { state.rawOpen = raw.open; });
+    const summary = node('summary', '', 'Raw JSON');
+    summary.dataset.focusKey = 'raw';
+    raw.append(summary, node('pre', 'json', JSON.stringify(task, null, 2)));
+    fragment.append(raw);
     elements.detail.replaceChildren(fragment);
+  }
+
+  function selectTask(id) {
+    const previous = state.selectedId;
+    if (previous === id) return;
+    state.selectedId = id;
+    state.artifacts = {taskId: null, items: [], error: false};
+    if (id) loadArtifacts(id);
+    render();
+    if (id && sheetQuery.matches) elements.detailClose.focus();
+    else if (!id && previous) document.querySelector(`[data-focus-key="card:${CSS.escape(previous)}"]`)?.focus({preventScroll: true});
+  }
+
+  // Responses are sequenced, so a slow older request never replaces a newer artifact list.
+  async function loadArtifacts(taskId) {
+    const sequence = ++state.artifactSeq;
+    let next;
+    try {
+      const envelope = await requestJson(`tasks/${encodeURIComponent(taskId)}/artifacts`);
+      next = {taskId, items: Array.isArray(envelope.artifacts) ? envelope.artifacts : [], error: false};
+    } catch (error) {
+      next = {taskId, items: [], error: true};
+    }
+    if (state.selectedId !== taskId || sequence < state.artifactApplied) return;
+    state.artifactApplied = sequence;
+    state.artifacts = next;
+    renderDetail();
+  }
+
+  // Without a token the browser can stream the download itself; with one, the bytes go through fetch.
+  async function downloadArtifact(artifact, button) {
+    const url = `tasks/${encodeURIComponent(artifact.task_id)}/artifacts/${encodeURIComponent(artifact.id)}`;
+    const anchor = document.createElement('a');
+    anchor.download = artifact.filename;
+    if (!state.token) {
+      anchor.href = url;
+      anchor.click();
+      return;
+    }
+    if (artifact.size_bytes > 100 * 1024 * 1024
+      && !window.confirm(`${artifact.filename} is ${formatBytes(artifact.size_bytes)}. With a token the browser holds the whole file in memory before saving it. Continue?`)) {
+      return;
+    }
+    const original = button.textContent;
+    button.disabled = true;
+    try {
+      const response = await fetch(url, {headers: headers()});
+      if (!response.ok) throw new Error(String(response.status));
+      const objectUrl = URL.createObjectURL(await response.blob());
+      anchor.href = objectUrl;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+    } catch (error) {
+      button.textContent = 'Download failed';
+      window.setTimeout(() => { button.textContent = original; }, 3000);
+    } finally {
+      button.disabled = false;
+    }
   }
 
   function renderLabels() {
@@ -760,7 +1306,7 @@
       const row = node('div', 'agent-row');
       const copy = node('div', 'agent-copy');
       copy.append(node('div', 'who', name), node('div', 'what', `${current.title}${held.length > 1 ? ` · +${held.length - 1} more` : ''}`));
-      row.append(avatar(name), copy, node('span', 'r', relativeAge(current.updated_at)));
+      row.append(avatar(name), copy, ageSpan(current.updated_at, '', 'r'));
       rows.push(row);
     }
     elements.agents.replaceChildren(...rows);
@@ -771,9 +1317,32 @@
     elements.footer.textContent = `${version}${state.tasks.length} tasks · polling GET /tasks every 5 s`;
   }
 
+  // Remembers the first card or group header visible below the sticky bar, so a re-render that
+  // adds or removes cards above it keeps what the reader was looking at in place.
+  function captureAnchor() {
+    if (window.scrollY === 0) return null;
+    const top = stickyOffset();
+    for (const element of elements.board.querySelectorAll('[data-anchor]')) {
+      const rect = element.getBoundingClientRect();
+      if (rect.bottom > top) return {key: element.dataset.anchor, top: rect.top, scrollY: window.scrollY};
+    }
+    return {key: null, scrollY: window.scrollY};
+  }
+
+  function restoreAnchor(anchor) {
+    if (!anchor) return;
+    const element = anchor.key && elements.board.querySelector(`[data-anchor="${CSS.escape(anchor.key)}"]`);
+    if (!element) {
+      window.scrollTo(0, anchor.scrollY);
+      return;
+    }
+    const delta = element.getBoundingClientRect().top - anchor.top;
+    if (delta) window.scrollBy(0, delta);
+  }
+
   function render() {
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
+    const anchor = captureAnchor();
+    const focusKey = document.activeElement?.dataset?.focusKey;
     renderFilters();
     renderTiles();
     renderBoard();
@@ -781,7 +1350,11 @@
     renderLabels();
     renderAgents();
     renderFooter();
-    window.scrollTo(scrollX, scrollY);
+    restoreAnchor(anchor);
+    const active = document.activeElement;
+    if (focusKey && (!active || active === document.body || !active.isConnected)) {
+      document.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus({preventScroll: true});
+    }
   }
 
   function headers() {
@@ -854,13 +1427,21 @@
         return taskEnvelope;
       });
       const [taskEnvelope, labelEnvelope] = await Promise.all([tasksRequest, requestJson('labels')]);
-      state.tasks = Array.isArray(taskEnvelope.tasks) ? taskEnvelope.tasks : [];
-      state.labels = Array.isArray(labelEnvelope.labels) ? labelEnvelope.labels : [];
-      if (state.selectedId && !state.tasks.some(task => task.id === state.selectedId)) state.selectedId = null;
+      const wasConnected = state.connected;
       state.connected = true;
       state.lastRefresh = Date.now();
       elements.tokenForm.classList.remove('visible');
-      render();
+      if (state.selectedId) loadArtifacts(state.selectedId);
+      // An unchanged board is left alone: re-rendering would reset selection, focus and scroll for nothing.
+      const signature = JSON.stringify([taskEnvelope, labelEnvelope]);
+      if (signature !== state.signature || !wasConnected) {
+        state.signature = signature;
+        state.tasks = Array.isArray(taskEnvelope.tasks) ? taskEnvelope.tasks : [];
+        state.labels = Array.isArray(labelEnvelope.labels) ? labelEnvelope.labels : [];
+        if (state.selectedId && !state.tasks.some(task => task.id === state.selectedId)) state.selectedId = null;
+        buildSearchIndex();
+        render();
+      }
       updateRefreshText();
     } catch (error) {
       if (error.kind === 'unauthorized') showTokenPrompt(Boolean(state.token));
@@ -895,6 +1476,15 @@
     state.agentFilter = elements.agentFilter.value;
     render();
   });
+  elements.search.addEventListener('input', () => {
+    state.search = elements.search.value;
+    render();
+  });
+  elements.detailClose.addEventListener('click', () => selectTask(null));
+  elements.backdrop.addEventListener('click', () => selectTask(null));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state.selectedId) selectTask(null);
+  });
   elements.tokenForm.addEventListener('submit', event => {
     event.preventDefault();
     state.token = elements.tokenInput.value;
@@ -906,9 +1496,12 @@
     startPolling();
   });
 
+  sheetQuery.addEventListener('change', updateSheet);
+
   render();
   startPolling();
   window.setInterval(updateRefreshText, 1000);
+  window.setInterval(refreshAges, 15000);
 })();
 </script>
 </body>
