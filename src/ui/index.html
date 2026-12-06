@@ -30,29 +30,6 @@
     --shadow: 0 1px 2px rgba(11,11,11,0.05), 0 1px 1px rgba(11,11,11,0.03);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --page: #0d0d0d;
-      --surface: #1a1a19;
-      --surface-2: #222221;
-      --ink: #ffffff;
-      --ink-2: #c3c2b7;
-      --muted: #898781;
-      --hair: #2c2c2a;
-      --border: rgba(255,255,255,0.10);
-      --accent: #3987e5;
-      --accent-soft: rgba(57,135,229,0.18);
-      --good: #0ca30c;      --good-text: #5fd35f;    --good-soft: rgba(12,163,12,0.18);
-      --warn: #fab219;      --warn-text: #ffd27a;    --warn-soft: rgba(250,178,25,0.16);
-      --serious: #ec835a;   --serious-text: #ffb08f; --serious-soft: rgba(236,131,90,0.18);
-      --critical: #d03b3b;  --critical-text: #ff8a8a;--critical-soft: rgba(208,59,59,0.20);
-      --neutral: #898781;   --neutral-soft: rgba(255,255,255,0.08);
-      --json: #141413;
-      --hatch: #1d1d1c;
-      --shadow: 0 1px 2px rgba(0,0,0,0.20), 0 1px 1px rgba(0,0,0,0.12);
-    }
-  }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--page); color: var(--ink); font-size: 14px; line-height: 1.4; }
   button, select, input { font: inherit; }
@@ -100,23 +77,9 @@
   .token-form input { width: 150px; min-height: 30px; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; background: var(--surface-2); color: var(--ink); }
   .token-form button { cursor: pointer; color: var(--accent); font-weight: 600; }
 
-  .page { padding: 20px 24px 28px; display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 20px; }
-  .main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .page { padding: 20px 24px 28px; max-width: 1600px; margin: 0 auto; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
 
-  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .tile {
-    appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px 16px 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
-    position: relative; overflow: hidden; min-width: 0;
-  }
-  .tile:hover:not(:disabled) { border-color: color-mix(in srgb, var(--tile-color) 45%, var(--border)); }
-  .tile:disabled { cursor: default; }
-  .tile:disabled .value { color: var(--muted); }
-  .tile .label { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-  .tile .value { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-  .tile .sub { font-size: 12px; color: var(--muted); }
-  .tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tile-color, var(--hair)); }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
 
   .board { display: flex; flex-direction: column; gap: 22px; }
@@ -133,7 +96,7 @@
   .group-toggle .name, .group-toggle .count { flex: none; }
   .group-toggle .chev { flex: none; color: var(--muted); transition: transform 0.15s ease; }
   .group-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; align-items: start; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-items: start; }
   .card {
     width: 100%; appearance: none; text-align: left; color: inherit; cursor: pointer;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -152,7 +115,6 @@
   .fact { display: inline-flex; gap: 5px; min-width: 0; max-width: 100%; }
   .fact .k { color: var(--muted); flex: 0 1 auto; max-width: 12ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fact .v { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .card .id { color: var(--muted); white-space: nowrap; font-size: 11px; }
   .prio { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; flex: none; background: var(--neutral-soft); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .prio.high { background: var(--accent-soft); color: var(--accent); }
   .labels { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -166,23 +128,22 @@
   .agent .pulse { flex: none; margin-left: 2px; }
   .avatar { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; flex: none; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 3px rgba(250,178,25,0.22); }
-  .result-preview { font-size: 12px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--surface-2); border: 1px solid var(--hair); border-radius: 6px; padding: 3px 7px; }
+  .result-preview { font-size: 12.5px; line-height: 1.4; color: var(--good-text); overflow-wrap: anywhere; background: var(--good-soft); border-radius: 6px; padding: 6px 8px; }
+  /* The clamp sits on an inner span: on the padded box itself a fourth line shows through the padding. */
+  .result-preview .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .result-preview.bad { background: var(--critical-soft); border-color: transparent; color: var(--critical-text); }
   .result-preview .k { color: var(--muted); margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
   .result-preview.bad .k { color: inherit; opacity: 0.75; }
   .group-note { font-size: 12px; color: var(--muted); text-align: center; padding: 6px; }
   button.group-note { appearance: none; border: 0; background: transparent; width: 100%; cursor: pointer; font: inherit; font-size: 12px; }
 
-  .side { display: flex; flex-direction: column; gap: 16px; }
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .panel-head { padding: 12px 14px; border-bottom: 1px solid var(--hair); display: flex; align-items: center; gap: 8px; }
   .panel-head h3 { margin: 0; font-size: 13px; font-weight: 650; }
   .panel-head .hint { margin-left: auto; font-size: 11.5px; color: var(--muted); }
   .panel-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .panel-body.compact { gap: 0; padding-top: 4px; padding-bottom: 4px; }
-  .detail-title { font-size: 16px; font-weight: 650; line-height: 1.3; }
-  .detail-badges { display: flex; gap: 8px; align-items: center; }
-  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; font-size: 12.5px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; margin: 0; }
   .kv dt { color: var(--muted); }
   .kv dd { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
   .dep { width: 100%; display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface-2); color: var(--ink); text-align: left; }
@@ -199,6 +160,9 @@
   .jv-obj { display: grid; grid-template-columns: fit-content(45%) minmax(0,1fr); gap: 5px 12px; margin: 0; }
   .jv-obj > dt { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; min-width: min(7ch, 100%); padding-top: 1px; }
   .jv-obj > dd { margin: 0; min-width: 0; }
+  .jv-obj > .wide { grid-column: 1 / -1; }
+  .jv-obj > dt.wide { margin-top: 4px; }
+  .jv-obj > dd.wide .jv-text { line-height: 1.5; }
   .jv-obj dd > .jv-obj, .jv-obj dd > .jv-list, .jv-list li > .jv-obj { padding-left: 10px; border-left: 2px solid var(--hair); }
   .jv-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
   .jv-list > li::marker { color: var(--muted); font-size: 11px; }
@@ -231,36 +195,77 @@
   .agent-row .who { font-weight: 600; overflow-wrap: anywhere; }
   .agent-row .what { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .agent-row .r { margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .foot-note { font-size: 11.5px; color: var(--muted); text-align: center; padding: 4px 0 0; }
+  .foot-note { font-size: 12px; color: var(--muted); text-align: center; padding: 8px 0 0; border-top: 1px solid var(--hair); }
+  .info-link { appearance: none; border: 0; background: transparent; padding: 4px 2px; font: inherit; color: var(--accent); cursor: pointer; }
+  .info-link:hover { text-decoration: underline; }
+  .info-page { display: flex; flex-direction: column; gap: 28px; max-width: 1000px; }
+  .info-list { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .info-row { display: grid; grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .info-row:last-child { border-bottom: 0; }
+  .info-row.empty { display: block; color: var(--muted); }
+  .info-name { min-width: 0; display: flex; }
+  .info-desc { min-width: 0; color: var(--ink-2); overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .info-desc.missing { color: var(--muted); font-style: italic; }
+  .info-counts { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
   .empty { color: var(--muted); font-size: 12.5px; }
-  .sheet-close {
-    display: none; margin-left: 8px; width: 30px; height: 30px; place-items: center; flex: none; cursor: pointer;
-    appearance: none; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink-2);
-  }
-  .backdrop { display: none; }
 
-  @media (max-width: 1100px) {
-    .page { grid-template-columns: minmax(0,1fr); }
-    .side { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
-    .foot-note { grid-column: 1 / -1; }
-    /* The task detail becomes a bottom sheet instead of a panel far below the list. */
-    .detail-panel {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-      max-width: 720px; margin: 0 auto;
-      max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
-      border-radius: 14px 14px 0 0; border-bottom: 0;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
-    }
-    .detail-panel .panel-head { position: sticky; top: 0; background: var(--surface); z-index: 1; }
-    .detail-panel .hint { display: none; }
-    .detail-panel .sheet-close { display: grid; margin-left: auto; }
-    body.sheet-open { overflow: hidden; }
-    body.sheet-open .detail-panel { display: block; }
-    body.sheet-open .backdrop { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(0,0,0,0.35); }
+  /* Full-screen task view: reads like a document, with the structured facts in a side rail. */
+  body.task-open { overflow: hidden; }
+  .task-view { position: fixed; inset: 0; z-index: 20; background: var(--page); display: flex; flex-direction: column; }
+  .task-view[hidden] { display: none; }
+  .tv-bar {
+    display: flex; align-items: center; gap: 10px; padding: 8px 24px; min-height: 52px; flex: none;
+    background: var(--surface); border-bottom: 1px solid var(--hair);
+  }
+  .tv-btn {
+    appearance: none; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 32px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink-2);
+  }
+  .tv-btn:disabled { opacity: 0.4; cursor: default; }
+  .tv-btn[hidden], .tv-pos[hidden] { display: none; }
+  .tv-btn.icon { width: 32px; padding: 0; justify-content: center; }
+  .tv-crumb { font-size: 13px; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-crumb b { color: var(--ink-2); font-weight: 600; }
+  .tv-pos { font-size: 12.5px; color: var(--muted); white-space: nowrap; margin-left: auto; }
+  .tv-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .tv { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  .tv-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .tv-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tv-title { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .tv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+  .tv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+  .tv-main { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .tv-rail { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .tv-rail .panel-body { gap: 10px; }
+  .tv-section-title { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 10px; }
+
+  .outcome { border-radius: 12px; padding: 16px 18px; background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 25%, transparent); display: flex; flex-direction: column; gap: 12px; }
+  .outcome.bad { background: var(--critical-soft); border-color: color-mix(in srgb, var(--critical) 25%, transparent); }
+  .outcome.neutral { background: var(--surface); border-color: var(--border); }
+  .outcome-head { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--good-text); }
+  .outcome.bad .outcome-head { color: var(--critical-text); }
+  .outcome.neutral .outcome-head { color: var(--muted); }
+  .outcome-lead { font-size: 15.5px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .outcome .jv-obj { font-size: 13px; }
+
+  .doc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+  .doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .doc .seg { display: flex; flex-direction: column; gap: 4px; }
+  .doc .seg-label { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+  .doc ul, .doc ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+  .doc a, .outcome a { color: var(--accent); overflow-wrap: anywhere; }
+  .doc code, .outcome code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--neutral-soft); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .doc details.shared { border-top: 1px dashed var(--hair); padding-top: 12px; }
+  .doc details.shared > summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  .doc details.shared > summary b { color: var(--ink-2); font-weight: 600; }
+  .doc details.shared[open] > summary { margin-bottom: 12px; }
+  .doc details.shared .shared-body { display: flex; flex-direction: column; gap: 16px; }
+  .doc.empty-doc { color: var(--muted); font-style: italic; }
+
+  @media (max-width: 1000px) {
+    .tv-grid { grid-template-columns: minmax(0,1fr); }
   }
   @media (max-width: 900px) {
-    .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
-    .side { grid-template-columns: minmax(0,1fr); }
     .search-input { width: 160px; }
   }
   @media (max-width: 600px) {
@@ -275,19 +280,23 @@
     .filter-select { flex: 1; width: 100%; min-width: 0; max-width: none; }
     /* 16px keeps iOS Safari from zooming into a focused field. */
     .search-input, .filter-select, .token-form input { font-size: 16px; }
-    .tiles { gap: 6px; }
-    .tile { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px 7px 11px; }
-    .tile .label { font-size: 11.5px; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .tile .value { font-size: 16px; }
-    .tile .sub { display: none; }
-    .foot .id { display: none; }
     .board { gap: 18px; }
     .cards { grid-template-columns: minmax(0,1fr); gap: 8px; }
     .refresh { margin-left: auto; }
     .token-form { order: 4; width: 100%; flex-wrap: wrap; }
+    .tv-bar { padding: 8px 12px; gap: 8px; }
+    .tv-btn .label { display: none; }
+    .tv-btn.back { width: 36px; padding: 0; justify-content: center; }
+    .tv { padding: 18px 14px 48px; }
+    .tv-title { font-size: 21px; }
+    .doc { padding: 16px; font-size: 15px; }
+    .outcome { padding: 14px; }
+    .info-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .info-desc { grid-column: 1 / -1; grid-row: 2; }
+    .info-counts { grid-column: 1; grid-row: 3; }
+    .info-row .chip-btn { grid-column: 2; grid-row: 1; }
   }
   @media (max-width: 400px) {
-    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .select-wrap { flex-basis: 100%; }
   }
 </style>
@@ -329,29 +338,28 @@
 
 <div class="page">
   <main class="main">
-    <section class="tiles" id="tiles" aria-label="Board summary"></section>
     <div class="board" id="board" aria-label="Tasks grouped by status"></div>
-  </main>
-  <aside class="side">
-    <div class="panel detail-panel" id="detail-panel" role="region" aria-label="Selected task">
-      <div class="panel-head"><h3>Task</h3><span class="hint">selected · read only</span><button type="button" class="sheet-close" id="detail-close" aria-label="Close task details">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg>
-      </button></div>
-      <div class="panel-body" id="task-detail"></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Labels in use</h3><span class="hint">GET /labels</span></div>
-      <div class="panel-body compact" id="labels-panel"></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Agents</h3><span class="hint">from claimed_by</span></div>
-      <div class="panel-body compact" id="agents-panel"></div>
-    </div>
     <div class="foot-note" id="footer"></div>
-  </aside>
+  </main>
 </div>
 
-<div class="backdrop" id="backdrop"></div>
+<div class="task-view" id="task-view" role="dialog" aria-modal="true" aria-label="Task" hidden>
+  <div class="tv-bar">
+    <button type="button" class="tv-btn back" id="detail-close" aria-label="Back to the board">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"></path></svg>
+      <span class="label">Board</span>
+    </button>
+    <span class="tv-crumb" id="tv-crumb"></span>
+    <span class="tv-pos tabular" id="tv-pos"></span>
+    <button type="button" class="tv-btn icon" id="tv-prev" aria-label="Previous task" title="Previous task (k)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5L7 4.5l4 4"></path></svg>
+    </button>
+    <button type="button" class="tv-btn icon" id="tv-next" aria-label="Next task" title="Next task (j)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5L7 9.5l4-4"></path></svg>
+    </button>
+  </div>
+  <div class="tv-scroll" id="tv-scroll"><article class="tv" id="task-detail"></article></div>
+</div>
 
 <script>
 (() => {
@@ -374,6 +382,7 @@
     labels: [],
     version: null,
     selectedId: null,
+    infoOpen: false,
     expanded: new Set(),
     collapsed: loadCollapsed(),
     rawOpen: false,
@@ -383,6 +392,7 @@
     signature: null,
     detailSignature: null,
     searchIndex: new Map(),
+    sharedBlocks: new Map(),
     search: '',
     statusFilter: 'all',
     requirementFilter: 'any',
@@ -406,11 +416,8 @@
   };
   const avatarColors = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948'];
   const elements = {
-    tiles: document.getElementById('tiles'),
     board: document.getElementById('board'),
     detail: document.getElementById('task-detail'),
-    labels: document.getElementById('labels-panel'),
-    agents: document.getElementById('agents-panel'),
     footer: document.getElementById('footer'),
     refresh: document.getElementById('refresh'),
     refreshText: document.getElementById('refresh-text'),
@@ -422,11 +429,15 @@
     search: document.getElementById('search'),
     topbar: document.querySelector('.topbar'),
     main: document.querySelector('.main'),
-    detailPanel: document.getElementById('detail-panel'),
+    page: document.querySelector('.page'),
+    taskView: document.getElementById('task-view'),
+    taskScroll: document.getElementById('tv-scroll'),
     detailClose: document.getElementById('detail-close'),
-    backdrop: document.getElementById('backdrop')
+    crumb: document.getElementById('tv-crumb'),
+    position: document.getElementById('tv-pos'),
+    previous: document.getElementById('tv-prev'),
+    next: document.getElementById('tv-next')
   };
-  const sheetQuery = window.matchMedia('(max-width: 1100px)');
 
   // Group order follows what a watcher acts on first: breakage, live work, the queue, then history.
   // GET /tasks already arrives in claim order (priority, then age, then id) and Array.prototype.sort
@@ -644,6 +655,153 @@
     return button;
   }
 
+  // Inline `code` spans and links; everything stays text nodes, nothing is parsed as markup.
+  function richInline(text) {
+    const fragment = document.createDocumentFragment();
+    String(text).split(/(`[^`\n]+`)/).forEach((part, index) => {
+      if (index % 2) fragment.append(node('code', '', part.slice(1, -1)));
+      else if (part) fragment.append(linkify(part));
+    });
+    return fragment;
+  }
+
+  // "Label: text" at the start of a line reads as a heading when the label is a short phrase.
+  const labelPattern = /^([A-Za-z][^:\n]{0,48}?):(?:[ \t]+(.*))?$/;
+  function lineLabel(line) {
+    const match = labelPattern.exec(line.trim());
+    if (!match || match[1].includes('//') || /[.!?]$/.test(match[1])) return null;
+    // A heading alone on its line may be a longer phrase; one followed by text must be short and
+    // not open like a sentence ("The job fails: …"), which would otherwise read as a heading.
+    const words = match[1].split(/\s+/);
+    const rest = match[2] || '';
+    if (words.length > (rest ? 3 : 6)) return null;
+    if (rest && /^(the|a|an|this|that|it|we|i|you|they)$/i.test(words[0])) return null;
+    return {label: match[1], rest};
+  }
+
+  const bulletPattern = /^\s*(?:[-*\u2022]|(\d+)[.)])\s+(.*)$/;
+  function proseLines(lines, leadClass) {
+    const out = [];
+    let paragraph = [];
+    let list = null;
+    const flush = () => {
+      if (paragraph.length) {
+        const p = node('p', out.length === 0 ? leadClass : '');
+        p.append(richInline(paragraph.join('\n')));
+        out.push(p);
+        paragraph = [];
+      }
+    };
+    for (const line of lines) {
+      const bullet = bulletPattern.exec(line);
+      if (bullet) {
+        flush();
+        const ordered = Boolean(bullet[1]);
+        if (!list || list.ordered !== ordered) {
+          list = {ordered, element: node(ordered ? 'ol' : 'ul')};
+          out.push(list.element);
+        }
+        const item = node('li');
+        item.append(richInline(bullet[2]));
+        list.element.append(item);
+      } else if (list && /^\s{2,}\S/.test(line)) {
+        list.element.lastChild.append(document.createTextNode(` ${line.trim()}`));
+      } else {
+        list = null;
+        paragraph.push(line);
+      }
+    }
+    flush();
+    return out;
+  }
+
+  // Splits one paragraph block into labelled segments ("Impact: …", "Before you start:" + list).
+  function renderBlock(block, isFirst) {
+    const segments = [];
+    for (const line of block.split('\n')) {
+      const label = lineLabel(line);
+      if (label) segments.push({label: label.label, lines: label.rest ? [label.rest] : []});
+      else if (segments.length) segments.at(-1).lines.push(line);
+      else segments.push({label: null, lines: [line]});
+    }
+    return segments.map((segment, index) => {
+      if (!segment.label) {
+        const nodes = proseLines(segment.lines, isFirst && index === 0 ? 'lead' : '');
+        if (nodes.length === 1) return nodes[0];
+        const wrapper = node('div', 'seg');
+        wrapper.append(...nodes);
+        return wrapper;
+      }
+      const wrapper = node('div', 'seg');
+      wrapper.append(node('div', 'seg-label', segment.label), ...proseLines(segment.lines, ''));
+      return wrapper;
+    });
+  }
+
+  function structuredDescription(task) {
+    const doc = node('div', 'doc');
+    const blocks = descriptionBlocks(task.description);
+    if (!blocks.length) {
+      doc.classList.add('empty-doc');
+      doc.textContent = 'No description.';
+      return doc;
+    }
+    let shared = null;
+    blocks.forEach((block, index) => {
+      const count = state.sharedBlocks.get(block);
+      if (!count) {
+        shared = null;
+        doc.append(...renderBlock(block, index === 0));
+        return;
+      }
+      if (!shared) {
+        const details = node('details', 'shared');
+        const summary = node('summary');
+        const label = lineLabel(block.split('\n')[0]);
+        summary.append(node('b', '', label ? label.label : 'Standard text'), document.createTextNode(` · same wording in ${count} tasks`));
+        shared = node('div', 'shared-body');
+        details.append(summary, shared);
+        doc.append(details);
+      }
+      shared.append(...renderBlock(block, false));
+    });
+    return doc;
+  }
+
+  // Result first: what happened matters more than what was asked. A prose field leads,
+  // the rest of the value renders as structured JSON below it.
+  function outcomeSection(task, context) {
+    const tone = task.status === 'failed' ? ' bad' : task.status === 'done' ? '' : ' neutral';
+    const section = node('section', `outcome${tone}`);
+    const heading = task.status === 'failed' ? 'Why it failed' : task.status === 'done' ? 'Outcome' : 'Result';
+    section.append(node('div', 'outcome-head', heading));
+    const value = task.result;
+    let rest = value;
+    let lead = null;
+    if (typeof value === 'string') {
+      lead = value;
+      rest = undefined;
+    } else if (isPlainObject(value)) {
+      const key = textKeys.find(candidate => typeof value[candidate] === 'string' && value[candidate].trim());
+      if (key) {
+        lead = value[key];
+        rest = Object.fromEntries(Object.entries(value).filter(([name]) => name !== key));
+        if (!Object.keys(rest).length) rest = undefined;
+      }
+    }
+    if (lead !== null) {
+      const text = node('div', 'outcome-lead');
+      text.append(richInline(lead));
+      section.append(text);
+    }
+    if (rest !== undefined) {
+      const details = node('div', 'jv');
+      details.append(jsonValue(rest, context));
+      section.append(details);
+    }
+    return section;
+  }
+
   // Renders any JSON value: scalars inline, objects as key/value lists, arrays as lists or chips.
   // Strings that name a known task or artifact become references; URLs become links.
   function jsonValue(value, context, depth = 0) {
@@ -682,10 +840,23 @@
       const keys = orderedKeys(value);
       if (!keys.length) return node('span', 'muted mono', '{}');
       const list = node('dl', 'jv-obj');
+      const paired = new Set();
       for (const key of keys) {
+        if (paired.has(key)) continue;
         const definition = node('dd');
-        definition.append(jsonValue(value[key], context, depth + 1));
-        list.append(node('dt', '', key), definition);
+        const urlKey = [`${key}Url`, `${key}URL`, `${key}_url`].find(candidate => typeof value[candidate] === 'string' && /^https?:\/\//.test(value[candidate]));
+        if (urlKey && isScalar(value[key]) && value[key] !== null) {
+          paired.add(urlKey);
+          definition.append(externalLink(value[urlKey], String(value[key])));
+        } else {
+          definition.append(jsonValue(value[key], context, depth + 1));
+        }
+        const term = node('dt', '', key);
+        if (typeof value[key] === 'string' && (value[key].length > 80 || value[key].includes('\n'))) {
+          term.className = 'wide';
+          definition.className = 'wide';
+        }
+        list.append(term, definition);
       }
       return list;
     }
@@ -817,19 +988,22 @@
       for (const requirement of task.requires || []) requirementNames.add(requirement.name);
     }
     const agentNames = new Set(state.tasks.map(task => task.claimed_by).filter(Boolean));
-    rebuildSelect(elements.requirementFilter, [...requirementNames].sort((a, b) => a.localeCompare(b)), state.requirementFilter);
-    rebuildSelect(elements.agentFilter, [...agentNames].sort((a, b) => a.localeCompare(b)), state.agentFilter);
+    const requirementCounts = new Map(labelSummaries().map(label => [label.name, label.total]));
+    const agentCounts = new Map();
+    for (const task of state.tasks) if (task.claimed_by) agentCounts.set(task.claimed_by, (agentCounts.get(task.claimed_by) || 0) + 1);
+    rebuildSelect(elements.requirementFilter, [...requirementNames].sort((a, b) => a.localeCompare(b)), state.requirementFilter, requirementCounts);
+    rebuildSelect(elements.agentFilter, [...agentNames].sort((a, b) => a.localeCompare(b)), state.agentFilter, agentCounts);
     if (![...requirementNames, 'any'].includes(state.requirementFilter)) state.requirementFilter = 'any';
     if (![...agentNames, 'any'].includes(state.agentFilter)) state.agentFilter = 'any';
     elements.requirementFilter.value = state.requirementFilter;
     elements.agentFilter.value = state.agentFilter;
   }
 
-  function rebuildSelect(select, values, selected) {
+  function rebuildSelect(select, values, selected, counts) {
     const options = [node('option', '', 'any')];
     options[0].value = 'any';
     for (const name of values) {
-      const option = node('option', '', name);
+      const option = node('option', '', counts?.has(name) ? `${name} (${counts.get(name)})` : name);
       option.value = name;
       options.push(option);
     }
@@ -837,60 +1011,8 @@
     select.value = selected;
   }
 
-  function renderTiles() {
-    const count = key => state.tasks.filter(groups.find(group => group.key === key).match);
-    const blocked = count('blocked');
-    const inProgress = count('in_progress');
-    const upstream = new Set(blocked.flatMap(task => task.blocked_by || [])).size;
-    const activeAgents = new Set(inProgress.map(task => task.claimed_by).filter(Boolean)).size;
-    const recentDone = count('done').filter(task => Date.now() - timestampMillis(task.updated_at) <= 86400000).length;
-    const blockingFailed = count('failed').filter(task => (task.dependents || []).length > 0).length;
-    const subtitles = {
-      in_progress: `${activeAgents} ${activeAgents === 1 ? 'agent' : 'agents'} active`,
-      failed: blockingFailed === 0 ? 'nothing blocked' : `${blockingFailed} ${blockingFailed === 1 ? 'blocks' : 'block'} other work`,
-      ready: 'all dependencies done',
-      blocked: `waiting on ${upstream} upstream ${upstream === 1 ? 'task' : 'tasks'}`,
-      done: `${recentDone} in last 24 h`,
-      cancelled: 'retry returns to pool'
-    };
-    const tiles = groups.map(group => {
-      const tile = setColor(node('button', 'tile'), '--tile-color', `var(--${group.color})`);
-      tile.type = 'button';
-      tile.dataset.focusKey = `tile:${group.key}`;
-      tile.disabled = count(group.key).length === 0;
-      tile.title = tile.disabled ? `No ${group.title.toLowerCase()} tasks` : `Jump to ${group.title}`;
-      tile.addEventListener('click', () => jumpToGroup(group.key));
-      const labelNode = node('div', 'label');
-      labelNode.append(setColor(node('span', 'dot'), '--c', `var(--${group.color})`), document.createTextNode(group.title));
-      tile.append(labelNode, node('div', 'value tabular', count(group.key).length), node('div', 'sub', subtitles[group.key]));
-      return tile;
-    });
-    elements.tiles.replaceChildren(...tiles);
-  }
-
   function stickyOffset() {
     return getComputedStyle(elements.topbar).position === 'sticky' ? elements.topbar.offsetHeight : 0;
-  }
-
-  // Jumps without smooth scrolling, which a poll re-render would interrupt. Filters that hide the
-  // group are cleared, so a tile never silently does nothing.
-  function jumpToGroup(key) {
-    const group = groups.find(candidate => candidate.key === key);
-    let changed = state.collapsed.delete(key);
-    if (changed) saveCollapsed();
-    if (!filteredTasks().some(group.match)) {
-      state.statusFilter = 'all';
-      state.requirementFilter = 'any';
-      state.agentFilter = 'any';
-      state.search = '';
-      elements.search.value = '';
-      changed = true;
-    }
-    if (changed) render();
-    const target = document.getElementById(`group-${key}`);
-    if (!target) return;
-    window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - stickyOffset() - 8);
-    target.querySelector('.group-toggle')?.focus({preventScroll: true});
   }
 
   function filteredTasks() {
@@ -921,6 +1043,22 @@
     ].join('\n').toLowerCase()]));
   }
 
+  // Long paragraphs repeated word for word across tasks are template boilerplate (instructions,
+  // footers). The task view folds them away so the part unique to each task stands out.
+  function descriptionBlocks(text) {
+    return String(text || '').replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/).map(block => block.replace(/^\n+|\s+$/g, '')).filter(Boolean);
+  }
+
+  function buildSharedBlocks() {
+    const counts = new Map();
+    for (const task of state.tasks) {
+      for (const block of new Set(descriptionBlocks(task.description))) {
+        if (block.length >= 200) counts.set(block, (counts.get(block) || 0) + 1);
+      }
+    }
+    state.sharedBlocks = new Map([...counts].filter(([, count]) => count >= 2));
+  }
+
   function matchesSearch(task) {
     const terms = state.search.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return true;
@@ -945,7 +1083,8 @@
     const top = node('div', 'row');
     top.append(priorityBadge(task.priority), node('span', 'title', task.title));
     value.append(top);
-    const excerpt = firstLine(task.description || '');
+    const summary = (task.status === 'failed' || task.status === 'done') ? resultSummary(task.result) : '';
+    const excerpt = summary ? '' : firstLine(task.description || '');
     if (excerpt) value.append(node('div', 'excerpt', excerpt));
     const facts = metadataFacts(task.metadata);
     if (facts.length) {
@@ -963,29 +1102,23 @@
       for (const requirement of task.requires) labels.append(labelChip(requirement.name));
       value.append(labels);
     }
-    const summary = (task.status === 'failed' || task.status === 'done') ? resultSummary(task.result) : '';
     if (summary) {
       const result = node('div', `result-preview${task.status === 'failed' ? ' bad' : ''}`);
       result.title = summary;
-      result.append(node('span', 'k', 'result'), document.createTextNode(summary));
+      result.append(node('span', 'clamp', summary));
       value.append(result);
     }
 
+    // The group heading already names the status, so the footer only adds what it does not say:
+    // who holds the task, what blocks it or what it blocks, and how old it is.
     const footer = node('div', 'foot');
-    if (task.status === 'in_progress') {
-      footer.append(task.claimed_by ? agentChip(task.claimed_by, true) : node('span', 'pulse'));
-      footer.append(ageSpan(task.updated_at, 'updated '));
-    } else if (task.status === 'done' || task.status === 'failed') {
-      if (task.claimed_by) footer.append(agentChip(task.claimed_by));
-      footer.append(pill(descriptor), ageSpan(task.updated_at));
-    } else if (task.status === 'cancelled') {
-      footer.append(pill(descriptor), ageSpan(task.updated_at));
-    } else {
-      footer.append(pill(descriptor), ageSpan(task.created_at, 'created '));
-    }
-    const id = node('span', 'mono id', shortId(task.id));
-    id.title = task.id;
-    footer.append(id);
+    if (task.claimed_by) footer.append(agentChip(task.claimed_by, task.status === 'in_progress'));
+    else if (task.status === 'in_progress') footer.append(node('span', 'pulse'));
+    const informative = cardKey === 'blocked' || (task.status === 'failed' && (task.dependents || []).length > 0);
+    if (informative) footer.append(pill(descriptor));
+    if (task.status === 'in_progress') footer.append(ageSpan(task.updated_at, 'updated '));
+    else if (task.status === 'todo') footer.append(ageSpan(task.created_at, 'queued '));
+    else footer.append(ageSpan(task.updated_at));
     value.append(footer);
     return value;
   }
@@ -1094,8 +1227,6 @@
 
   function renderArtifacts(container, task) {
     const artifacts = state.artifacts.taskId === task.id ? state.artifacts : null;
-    const label = artifacts && !artifacts.error ? `Artifacts · ${artifacts.items.length}` : 'Artifacts';
-    container.append(node('div', 'section-label', label));
     if (!artifacts) {
       container.append(node('div', 'empty', 'Loading…'));
       return;
@@ -1123,83 +1254,172 @@
     }
   }
 
-  // On narrow screens the detail panel is a modal bottom sheet: the rest of the page goes inert.
-  function updateSheet() {
-    const open = Boolean(state.selectedId && state.tasks.some(task => task.id === state.selectedId));
-    const modal = open && sheetQuery.matches;
-    document.body.classList.toggle('sheet-open', open);
-    elements.detailPanel.setAttribute('role', modal ? 'dialog' : 'region');
-    if (modal) elements.detailPanel.setAttribute('aria-modal', 'true');
-    else elements.detailPanel.removeAttribute('aria-modal');
-    const background = [elements.topbar, elements.main, ...document.querySelectorAll('.side > :not(#detail-panel)')];
-    for (const element of background) element.inert = modal;
+  function taskIdFromHash() {
+    const match = /^#task\/(.+)$/.exec(location.hash);
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function openInfo() {
+    state.infoOpen = true;
+    state.selectedId = null;
+    history.pushState({orcisTask: true}, '', '#info');
+    render();
+    elements.taskScroll.scrollTop = 0;
+    elements.detailClose.focus({preventScroll: true});
+  }
+
+  // Closes whatever the overlay shows; a task opened from the info page returns there.
+  function closeOverlay() {
+    if (state.selectedId) {
+      selectTask(null);
+      return;
+    }
+    if (!state.infoOpen) return;
+    state.infoOpen = false;
+    if (history.state?.orcisTask) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+    render();
+    document.querySelector('[data-focus-key="info-link"]')?.focus({preventScroll: true});
+  }
+
+  // The board order as the reader sees it, so previous and next walk the same sequence.
+  function boardOrder() {
+    const tasks = filteredTasks();
+    const tasksById = taskMap();
+    const order = [];
+    for (const group of groups) {
+      for (const task of tasks.filter(group.match).sort((a, b) => group.sort(a, b, tasksById))) order.push({task, group});
+    }
+    return order;
+  }
+
+  function stepTask(delta) {
+    const order = boardOrder();
+    const index = order.findIndex(entry => entry.task.id === state.selectedId);
+    const target = order[index + delta];
+    if (index !== -1 && target) selectTask(target.task.id, {replace: true});
+  }
+
+  // The full-screen view is modal: the board behind it goes inert and stops scrolling.
+  function updateTaskView(task) {
+    const open = Boolean(task) || state.infoOpen;
+    elements.taskView.hidden = !open;
+    document.body.classList.toggle('task-open', open);
+    elements.topbar.inert = open;
+    elements.page.inert = open;
+    if (!open) return;
+    for (const element of [elements.position, elements.previous, elements.next]) element.hidden = !task;
+    if (!task) {
+      elements.crumb.replaceChildren(document.createTextNode('Board / '), node('b', '', 'Labels and agents'));
+      elements.taskView.setAttribute('aria-label', 'Labels and agents');
+      return;
+    }
+    const order = boardOrder();
+    const index = order.findIndex(entry => entry.task.id === task.id);
+    const group = index === -1 ? groups.find(candidate => candidate.match(task)) : order[index].group;
+    elements.crumb.replaceChildren(document.createTextNode('Board / '), node('b', '', group ? group.title : task.status));
+    elements.position.textContent = index === -1 ? '' : `${index + 1} of ${order.length}`;
+    elements.previous.disabled = index <= 0;
+    elements.next.disabled = index === -1 || index >= order.length - 1;
+    elements.taskView.setAttribute('aria-label', task.title);
+  }
+
+  function railPanel(title, ...children) {
+    const panel = node('section', 'panel');
+    const head = node('div', 'panel-head');
+    head.append(node('h3', '', title));
+    const body = node('div', 'panel-body');
+    body.append(...children);
+    panel.append(head, body);
+    return panel;
   }
 
   function renderDetail() {
-    updateSheet();
-    // Rebuilding only on change keeps text selection, nested scroll and focus while reading.
-    const signature = JSON.stringify([state.selectedId, state.signature, state.artifacts]);
-    if (signature === state.detailSignature) return;
-    state.detailSignature = signature;
     const tasksById = taskMap();
     const task = state.selectedId ? tasksById.get(state.selectedId) : null;
+    updateTaskView(task);
+    // Rebuilding only on change keeps text selection, open sections and scroll while reading.
+    const signature = JSON.stringify([state.selectedId, state.infoOpen, state.signature, state.artifacts]);
+    if (signature === state.detailSignature) return;
+    const sameTask = state.detailSignature && JSON.parse(state.detailSignature)[0] === state.selectedId;
+    state.detailSignature = signature;
     if (!task) {
-      elements.detail.replaceChildren(node('div', 'empty', 'Select a card to see its details.'));
+      if (state.infoOpen) renderInfo();
+      else elements.detail.replaceChildren();
       return;
     }
+    const openShared = sameTask ? [...elements.detail.querySelectorAll('details')].map(details => details.open) : [];
     const artifactItems = state.artifacts.taskId === task.id ? state.artifacts.items : [];
     const context = {tasksById, artifactsById: new Map(artifactItems.map(artifact => [String(artifact.id).toLowerCase(), artifact]))};
-    const fragment = document.createDocumentFragment();
-    fragment.append(node('div', 'detail-title', task.title));
-    const badges = node('div', 'detail-badges');
-    badges.append(pill(statusDescriptor(task, tasksById)), priorityBadge(task.priority), node('span', 'mono muted', `v${task.version}`));
-    fragment.append(badges);
-    const description = node('div', task.description ? 'desc' : 'desc muted');
-    if (task.description) description.append(linkify(task.description));
-    else description.textContent = 'No description';
-    fragment.append(description);
+    const descriptor = statusDescriptor(task, tasksById);
 
-    if (task.result !== null && task.result !== undefined) {
-      const result = node('div', `jv result-box${task.status === 'failed' ? ' bad' : ''}`);
-      result.append(jsonValue(task.result, context));
-      fragment.append(node('div', 'section-label', 'Result'), result);
+    const head = node('header', 'tv-head');
+    const badges = node('div', 'tv-badges');
+    badges.append(pill(descriptor), priorityBadge(task.priority));
+    for (const requirement of task.requires || []) badges.append(labelChip(requirement.name));
+    const title = node('h1', 'tv-title', task.title);
+    const meta = node('div', 'tv-meta');
+    if (task.claimed_by) meta.append(agentChip(task.claimed_by, task.status === 'in_progress'));
+    meta.append(ageSpan(task.created_at, 'created ', ''));
+    if (task.updated_at !== task.created_at) meta.append(ageSpan(task.updated_at, 'updated ', ''));
+    for (const [key, text] of metadataFacts(task.metadata)) {
+      const fact = node('span', 'fact');
+      fact.append(node('span', 'k', key), node('span', 'v', text));
+      meta.append(fact);
     }
+    head.append(badges, title, meta);
 
+    const main = node('div', 'tv-main');
+    if (task.result !== null && task.result !== undefined) main.append(outcomeSection(task, context));
+    const descriptionSection = node('section');
+    descriptionSection.append(node('h2', 'tv-section-title', 'Description'), structuredDescription(task));
+    main.append(descriptionSection);
+
+    const rail = node('aside', 'tv-rail');
     const list = node('dl', 'kv');
-    appendKeyValue(list, 'id', task.id, 'mono');
     appendKeyValue(list, 'status', task.status);
+    appendKeyValue(list, 'priority', String(task.priority), 'tabular');
     appendKeyValue(list, 'claimed_by', task.claimed_by || '—', task.claimed_by ? '' : 'muted');
     appendKeyValue(list, 'created', absoluteTime(task.created_at), 'tabular');
     appendKeyValue(list, 'updated', absoluteTime(task.updated_at), 'tabular');
-    fragment.append(list);
+    appendKeyValue(list, 'version', String(task.version), 'tabular');
+    appendKeyValue(list, 'id', task.id, 'mono');
+    rail.append(railPanel('Details', list));
 
     if (!(isPlainObject(task.metadata) && !Object.keys(task.metadata).length) && task.metadata !== null && task.metadata !== undefined) {
       const metadata = node('div', 'jv');
       metadata.append(jsonValue(task.metadata, context));
-      fragment.append(node('div', 'section-label', 'Metadata'), metadata);
+      rail.append(railPanel('Metadata', metadata));
     }
 
-    fragment.append(node('div', 'section-label', 'Requires'));
     if ((task.requires || []).length) {
-      for (const requirement of task.requires) {
+      const rows = task.requires.map(requirement => {
         const row = node('div', 'lab-row');
         const copy = node('div');
         copy.append(
           node('div', 'name', requirement.name),
-          node('div', requirement.description ? 'd' : 'd muted', requirement.description || 'No description')
+          node('div', requirement.description ? 'd' : 'd missing', requirement.description || 'No description')
         );
         row.append(copy);
-        fragment.append(row);
-      }
-    } else {
-      fragment.append(node('div', 'empty', 'No requirements.'));
+        return row;
+      });
+      rail.append(railPanel('Requires', ...rows));
     }
 
     const dependencies = task.depends_on || [];
-    const doneCount = dependencies.filter(id => tasksById.get(id)?.status === 'done').length;
-    dependencySection(fragment, 'Depends on', dependencies, tasksById, doneCount);
-    dependencySection(fragment, 'Dependents', task.dependents || [], tasksById);
-    renderArtifacts(fragment, task);
+    if (dependencies.length || (task.dependents || []).length) {
+      const holder = node('div');
+      holder.style.display = 'contents';
+      const doneCount = dependencies.filter(id => tasksById.get(id)?.status === 'done').length;
+      if (dependencies.length) dependencySection(holder, 'Depends on', dependencies, tasksById, doneCount);
+      if ((task.dependents || []).length) dependencySection(holder, 'Dependents', task.dependents, tasksById);
+      rail.append(railPanel('Dependencies', holder));
+    }
+
+    const artifacts = node('div');
+    artifacts.style.display = 'contents';
+    renderArtifacts(artifacts, task);
+    rail.append(railPanel('Artifacts', artifacts));
 
     const raw = node('details', 'raw');
     raw.open = state.rawOpen;
@@ -1207,19 +1427,35 @@
     const summary = node('summary', '', 'Raw JSON');
     summary.dataset.focusKey = 'raw';
     raw.append(summary, node('pre', 'json', JSON.stringify(task, null, 2)));
-    fragment.append(raw);
-    elements.detail.replaceChildren(fragment);
+    rail.append(raw);
+
+    const grid = node('div', 'tv-grid');
+    grid.append(main, rail);
+    elements.detail.replaceChildren(head, grid);
+    if (sameTask) {
+      elements.detail.querySelectorAll('details').forEach((details, index) => {
+        if (openShared[index] !== undefined) details.open = openShared[index];
+      });
+    }
   }
 
-  function selectTask(id) {
+  // Each open task gets a #task/<id> URL: Back closes it, and the link can be shared.
+  function selectTask(id, {replace = false} = {}) {
     const previous = state.selectedId;
     if (previous === id) return;
     state.selectedId = id;
     state.artifacts = {taskId: null, items: [], error: false};
+    const url = id ? `#task/${encodeURIComponent(id)}` : location.pathname + location.search;
+    if (!id && history.state?.orcisTask) history.back();
+    else if (replace || (id && previous)) history.replaceState({orcisTask: true}, '', url);
+    else if (id) history.pushState({orcisTask: true}, '', url);
+    else history.replaceState(null, '', url);
     if (id) loadArtifacts(id);
     render();
-    if (id && sheetQuery.matches) elements.detailClose.focus();
-    else if (!id && previous) document.querySelector(`[data-focus-key="card:${CSS.escape(previous)}"]`)?.focus({preventScroll: true});
+    elements.taskScroll.scrollTop = 0;
+    if (id) elements.detailClose.focus({preventScroll: true});
+    else if (state.infoOpen) elements.detailClose.focus({preventScroll: true});
+    else if (previous) document.querySelector(`[data-focus-key="card:${CSS.escape(previous)}"]`)?.focus({preventScroll: true});
   }
 
   // Responses are sequenced, so a slow older request never replaces a newer artifact list.
@@ -1269,52 +1505,126 @@
     }
   }
 
-  function renderLabels() {
-    if (!state.labels.length) {
-      elements.labels.replaceChildren(node('div', 'empty', 'No open tasks carry labels.'));
-      return;
+  // Labels from GET /labels plus every label any task requires, with counts over all tasks.
+  function labelSummaries() {
+    const byName = new Map();
+    const entry = name => {
+      if (!byName.has(name)) byName.set(name, {name, description: null, total: 0, open: 0, ready: 0});
+      return byName.get(name);
+    };
+    for (const label of state.labels) entry(label.name).description = label.description || null;
+    for (const task of state.tasks) {
+      for (const requirement of task.requires || []) {
+        const summary = entry(requirement.name);
+        if (!summary.description && requirement.description) summary.description = requirement.description;
+        summary.total += 1;
+        if (task.status === 'todo' || task.status === 'in_progress') summary.open += 1;
+        if (task.status === 'todo' && task.ready) summary.ready += 1;
+      }
     }
-    const rows = state.labels.map(label => {
-      const row = node('div', 'lab-row');
-      const copy = node('div');
-      copy.append(
-        node('div', 'name', label.name),
-        node('div', label.description ? 'd' : 'd missing', label.description || 'No description yet.')
-      );
-      const count = node('span', 'n tabular', label.open_tasks);
-      count.title = `${label.open_tasks} open · ${label.ready_tasks} ready`;
-      row.append(copy, count);
-      return row;
-    });
-    elements.labels.replaceChildren(...rows);
+    return [...byName.values()].sort((a, b) => b.open - a.open || b.total - a.total || a.name.localeCompare(b.name));
   }
 
-  function renderAgents() {
-    const grouped = new Map();
-    for (const task of state.tasks.filter(task => task.status === 'in_progress' && task.claimed_by)) {
-      if (!grouped.has(task.claimed_by)) grouped.set(task.claimed_by, []);
-      grouped.get(task.claimed_by).push(task);
+  // Every name seen in claimed_by, active agents first, then by most recent activity.
+  function agentSummaries() {
+    const byName = new Map();
+    for (const task of state.tasks) {
+      if (!task.claimed_by) continue;
+      if (!byName.has(task.claimed_by)) byName.set(task.claimed_by, {name: task.claimed_by, active: [], done: 0, failed: 0, other: 0, last: null});
+      const summary = byName.get(task.claimed_by);
+      if (task.status === 'in_progress') summary.active.push(task);
+      else if (task.status === 'done') summary.done += 1;
+      else if (task.status === 'failed') summary.failed += 1;
+      else summary.other += 1;
+      if (!summary.last || timestampMillis(task.updated_at) > timestampMillis(summary.last)) summary.last = task.updated_at;
     }
-    if (!grouped.size) {
-      elements.agents.replaceChildren(node('div', 'empty', 'No agents working right now.'));
-      return;
+    return [...byName.values()].sort((a, b) => (b.active.length > 0) - (a.active.length > 0)
+      || timestampMillis(b.last) - timestampMillis(a.last) || a.name.localeCompare(b.name));
+  }
+
+  function filterBoard(kind, value) {
+    state.statusFilter = 'all';
+    state.search = '';
+    elements.search.value = '';
+    state.requirementFilter = kind === 'requires' ? value : 'any';
+    state.agentFilter = kind === 'agent' ? value : 'any';
+    closeOverlay();
+    window.scrollTo(0, 0);
+  }
+
+  function countText(parts) {
+    return parts.filter(([count]) => count > 0).map(([count, word]) => `${count} ${word}`).join(' · ') || 'no tasks';
+  }
+
+  function renderInfo() {
+    const head = node('header', 'tv-head');
+    head.append(
+      node('h1', 'tv-title', 'Labels and agents'),
+      node('div', 'tv-meta', 'Labels come from GET /labels and the tasks that require them; agents from the claimed_by field of every task.')
+    );
+
+    const labels = labelSummaries();
+    const labelSection = node('section', 'info-section');
+    labelSection.append(node('h2', 'tv-section-title', `Labels · ${labels.length}`));
+    const labelList = node('div', 'info-list');
+    if (!labels.length) labelList.append(node('div', 'info-row empty', 'No task requires a label yet.'));
+    for (const label of labels) {
+      const row = node('div', 'info-row');
+      const name = node('div', 'info-name');
+      name.append(labelChip(label.name));
+      const description = node('div', label.description ? 'info-desc' : 'info-desc missing', label.description || 'No description yet');
+      const counts = node('div', 'info-counts tabular', countText([[label.open, 'open'], [label.ready, 'ready'], [label.total - label.open, 'closed']]));
+      const show = node('button', 'chip-btn', 'Show tasks');
+      show.type = 'button';
+      show.dataset.focusKey = `info-label:${label.name}`;
+      show.addEventListener('click', () => filterBoard('requires', label.name));
+      row.append(name, description, counts, show);
+      labelList.append(row);
     }
-    const rows = [];
-    for (const [name, held] of grouped) {
-      held.sort((a, b) => b.priority - a.priority || timestampMillis(a.created_at) - timestampMillis(b.created_at));
-      const current = held[0];
-      const row = node('div', 'agent-row');
-      const copy = node('div', 'agent-copy');
-      copy.append(node('div', 'who', name), node('div', 'what', `${current.title}${held.length > 1 ? ` · +${held.length - 1} more` : ''}`));
-      row.append(avatar(name), copy, ageSpan(current.updated_at, '', 'r'));
-      rows.push(row);
+    labelSection.append(labelList);
+
+    const agents = agentSummaries();
+    const agentSection = node('section', 'info-section');
+    agentSection.append(node('h2', 'tv-section-title', `Agents · ${agents.length}`));
+    const agentList = node('div', 'info-list');
+    if (!agents.length) agentList.append(node('div', 'info-row empty', 'No agent has claimed a task yet.'));
+    for (const agent of agents) {
+      const row = node('div', 'info-row');
+      const name = node('div', 'info-name');
+      name.append(agentChip(agent.name, agent.active.length > 0));
+      const doing = node('div', 'info-desc');
+      if (agent.active.length) {
+        doing.append(...agent.active.slice(0, 3).map(task => taskRef(task)));
+        if (agent.active.length > 3) doing.append(node('span', 'muted', ` +${agent.active.length - 3} more`));
+      } else {
+        doing.classList.add('muted');
+        doing.append(document.createTextNode('Idle · last seen '), ageSpan(agent.last, '', ''));
+      }
+      const counts = node('div', 'info-counts tabular', countText([[agent.active.length, 'active'], [agent.done, 'done'], [agent.failed, 'failed'], [agent.other, 'other']]));
+      const show = node('button', 'chip-btn', 'Show tasks');
+      show.type = 'button';
+      show.dataset.focusKey = `info-agent:${agent.name}`;
+      show.addEventListener('click', () => filterBoard('agent', agent.name));
+      row.append(name, doing, counts, show);
+      agentList.append(row);
     }
-    elements.agents.replaceChildren(...rows);
+    agentSection.append(agentList);
+
+    const page = node('div', 'info-page');
+    page.append(labelSection, agentSection);
+    elements.detail.replaceChildren(head, page);
   }
 
   function renderFooter() {
     const version = state.version ? `orcis ${state.version} · ` : '';
-    elements.footer.textContent = `${version}${state.tasks.length} tasks · polling GET /tasks every 5 s`;
+    const labelCount = labelSummaries().length;
+    const agents = agentSummaries();
+    const active = agents.filter(agent => agent.active.length).length;
+    const link = node('button', 'info-link', `${labelCount} ${labelCount === 1 ? 'label' : 'labels'} · ${agents.length} ${agents.length === 1 ? 'agent' : 'agents'}${active ? ` (${active} active)` : ''} →`);
+    link.type = 'button';
+    link.dataset.focusKey = 'info-link';
+    link.addEventListener('click', openInfo);
+    elements.footer.replaceChildren(document.createTextNode(`${version}${state.tasks.length} tasks · polling every 5 s · `), link);
   }
 
   // Remembers the first card or group header visible below the sticky bar, so a re-render that
@@ -1344,11 +1654,8 @@
     const anchor = captureAnchor();
     const focusKey = document.activeElement?.dataset?.focusKey;
     renderFilters();
-    renderTiles();
     renderBoard();
     renderDetail();
-    renderLabels();
-    renderAgents();
     renderFooter();
     restoreAnchor(anchor);
     const active = document.activeElement;
@@ -1438,8 +1745,12 @@
         state.signature = signature;
         state.tasks = Array.isArray(taskEnvelope.tasks) ? taskEnvelope.tasks : [];
         state.labels = Array.isArray(labelEnvelope.labels) ? labelEnvelope.labels : [];
-        if (state.selectedId && !state.tasks.some(task => task.id === state.selectedId)) state.selectedId = null;
+        if (state.selectedId && !state.tasks.some(task => task.id === state.selectedId)) {
+          state.selectedId = null;
+          history.replaceState(null, '', location.pathname + location.search);
+        }
         buildSearchIndex();
+        buildSharedBlocks();
         render();
       }
       updateRefreshText();
@@ -1480,10 +1791,23 @@
     state.search = elements.search.value;
     render();
   });
-  elements.detailClose.addEventListener('click', () => selectTask(null));
-  elements.backdrop.addEventListener('click', () => selectTask(null));
+  elements.detailClose.addEventListener('click', closeOverlay);
+  elements.previous.addEventListener('click', () => stepTask(-1));
+  elements.next.addEventListener('click', () => stepTask(1));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && state.selectedId) selectTask(null);
+    if (!(state.selectedId || state.infoOpen) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest?.('input, select, textarea')) return;
+    if (event.key === 'Escape') closeOverlay();
+    else if (!state.selectedId) return;
+    else if (event.key === 'j' || event.key === 'ArrowRight') stepTask(1);
+    else if (event.key === 'k' || event.key === 'ArrowLeft') stepTask(-1);
+  });
+  window.addEventListener('popstate', () => {
+    state.selectedId = taskIdFromHash();
+    state.infoOpen = location.hash === '#info';
+    state.artifacts = {taskId: null, items: [], error: false};
+    if (state.selectedId) loadArtifacts(state.selectedId);
+    render();
   });
   elements.tokenForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -1496,7 +1820,8 @@
     startPolling();
   });
 
-  sheetQuery.addEventListener('change', updateSheet);
+  state.selectedId = taskIdFromHash();
+  state.infoOpen = location.hash === '#info';
 
   render();
   startPolling();

@@ -80,9 +80,9 @@ The mounted volume stores both `orcis.db` and the `artifacts` directory, and mus
 
 ### Watch the board
 
-Open `http://127.0.0.1:8080/ui`. The page polls the board every five seconds and lists cards in groups ordered by what needs attention: failed, in progress, ready (in claim order), blocked, done, and cancelled. Click a card to see its description, metadata, result, dependencies, and artifacts; on a narrow screen the details open as a bottom sheet. When `ORCIS_TOKEN` is set, the page asks for the token once per browser session and keeps it in session storage.
+Open `http://127.0.0.1:8080/ui`. The page polls the board every five seconds and lists cards in groups ordered by what needs attention: failed, in progress, ready (in claim order), blocked, done, and cancelled. Click a card to open the task full screen, with its result first, its description broken into headed sections (paragraphs repeated word for word across tasks fold away), and its metadata, requirements, dependencies, and artifacts beside it. Each open task has its own `#task/<id>` link, and Back returns to the board. A link at the bottom of the board opens a page of every label and agent with their task counts. When `ORCIS_TOKEN` is set, the page asks for the token once per browser session and keeps it in session storage.
 
-<p align="center"><img src="docs/board.png" alt="The read-only board in a browser: summary tiles, task cards grouped by status, and a task detail panel." width="900"></p>
+<p align="center"><img src="docs/board.png" alt="The read-only board in a browser: task cards grouped by status, with failed tasks first." width="900"></p>
 
 ### Exercise the dependency flow
 
